@@ -69,12 +69,13 @@ is_sellable
 sell_value
 
 // EQUIP EXTRAS:
-class,
-equip_sloty,
-damage_multiplier
+class - legacy data, nothing reads it
+equip_slot,
+damage_multiplier,
+sprite_player_attack - the player's attack animation for this weapon (spr_player_swing / shoot / throw_2)
 
 // OPTIONAL: (default to undefined if not set)
-sprite_projectile
+sprite_projectile - ranged weapon when set, melee when not
 sprite_attacking - for swinging/shooting bow
 sprite_carrying
 
@@ -225,6 +226,7 @@ function initialise_items()
 		name: "Beginner's Sword",
 		description: "",
 		class: "Beginner",
+		sprite_player_attack: spr_player_swing,
 		equip_slot: ItemSlot.Primary,
 		sprite: spr_item_basic_sword,
 		rarity: ItemRarity.Common,
@@ -240,6 +242,7 @@ function initialise_items()
 		name: "Basic Sword",
 		description: "",
 		class: "Fighter",
+		sprite_player_attack: spr_player_swing,
 		equip_slot: ItemSlot.Primary,
 		sprite: spr_item_basic_sword,
 		rarity: ItemRarity.Common,
@@ -255,6 +258,8 @@ function initialise_items()
 		name: "Basic Bow",
 		description: "",
 		class: "Hunter",
+		sprite_player_attack: spr_player_shoot,
+		sprite_projectile: spr_projectile_arrow_0,
 		equip_slot: ItemSlot.Primary,
 		sprite: spr_carry_basic_bow,
 		rarity: ItemRarity.Common,
@@ -270,6 +275,8 @@ function initialise_items()
 		name: "Advanced Bow",
 		description: "+3% attack",
 		class: "Hunter",
+		sprite_player_attack: spr_player_shoot,
+		sprite_projectile: spr_projectile_arrow_0,
 		equip_slot: ItemSlot.Primary,
 		sprite: spr_item_bow_advanced,
 		rarity: ItemRarity.Common,
@@ -285,6 +292,7 @@ function initialise_items()
 		name: "Basic Shuriken",
 		description: "",
 		class: "Ninja",
+		sprite_player_attack: spr_player_throw_2,
 		equip_slot: ItemSlot.Primary,
 		sprite: spr_item_basic_shuriken,
 		rarity: ItemRarity.Common,
@@ -299,6 +307,7 @@ function initialise_items()
 		name: "Kunai Throwing Knife",
 		description: "+2% attack",
 		class: "Ninja",
+		sprite_player_attack: spr_player_throw_2,
 		equip_slot: ItemSlot.Primary,
 		sprite: spr_item_throwing_kunai,
 		rarity: ItemRarity.Common,
@@ -313,6 +322,7 @@ function initialise_items()
 		name: "Bliss Throwing Star",
 		description: "+3% attack",
 		class: "Ninja",
+		sprite_player_attack: spr_player_throw_2,
 		equip_slot: ItemSlot.Primary,
 		sprite: spr_item_throwing_star_1,
 		rarity: ItemRarity.Common,
@@ -327,6 +337,7 @@ function initialise_items()
 		name: "Black Snowflake Star",
 		description: "+5% attack",
 		class: "Ninja",
+		sprite_player_attack: spr_player_throw_2,
 		equip_slot: ItemSlot.Primary,
 		sprite: spr_item_throwing_star_3,
 		rarity: ItemRarity.Common,
@@ -341,6 +352,7 @@ function initialise_items()
 		name: "Snowflake Throwing Star",
 		description: "+5% attack",
 		class: "Ninja",
+		sprite_player_attack: spr_player_throw_2,
 		equip_slot: ItemSlot.Primary,
 		sprite: spr_item_throwing_star_2,
 		rarity: ItemRarity.Common,
@@ -355,6 +367,7 @@ function initialise_items()
 		name: "Banisher",
 		description: "+12% damage",
 		class: "Fighter",
+		sprite_player_attack: spr_player_swing,
 		equip_slot: ItemSlot.Primary,
 		sprite: spr_item_sword_banisher,
 		rarity: ItemRarity.Common,
@@ -420,6 +433,7 @@ function create_item_equip(item)
 	new_item.equip_slot = item.equip_slot
 	new_item.class = item.class
 	new_item.damage_multiplier = item.damage_multiplier
+	new_item.sprite_player_attack = item.sprite_player_attack
 	
 	// optional vars - default to undefined if not set
 	var has_sprite_carrying = struct_exists(item, "sprite_carrying")

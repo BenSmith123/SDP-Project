@@ -15,7 +15,6 @@
     {"name":"inst_12C0A185","path":"rooms/room_village/room_village.yy",},
     {"name":"inst_5C4E532","path":"rooms/room_village/room_village.yy",},
     {"name":"inst_424F06A2","path":"rooms/room_village/room_village.yy",},
-    {"name":"inst_6170229B","path":"rooms/room_village/room_village.yy",},
     {"name":"inst_6C37930","path":"rooms/room_village/room_village.yy",},
   ],
   "isDnd":false,
@@ -23,7 +22,6 @@
     {"$GMRInstanceLayer":"","%Name":"NPC","depth":-5400,"effectEnabled":true,"effectType":null,"gridX":24,"gridY":24,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"instances":[
         {"$GMRInstance":"v4","%Name":"inst_BA46DD3_1_1_1","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_BA46DD3_1_1_1","objectId":{"name":"obj_npc_shop_weapons","path":"objects/obj_npc_shop_weapons/obj_npc_shop_weapons.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":1614.0,"y":910.5,},
         {"$GMRInstance":"v4","%Name":"inst_7A677527","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_7A677527","objectId":{"name":"obj_npc_bank","path":"objects/obj_npc_bank/obj_npc_bank.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":1152.0,"y":912.0,},
-        {"$GMRInstance":"v4","%Name":"inst_6170229B","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_6170229B","objectId":{"name":"obj_npc_skin_store","path":"objects/obj_npc_skin_store/obj_npc_skin_store.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":777.0,"y":936.0,},
         {"$GMRInstance":"v4","%Name":"inst_6C37930","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_6C37930","objectId":{"name":"obj_npc_set_name","path":"objects/obj_npc_set_name/obj_npc_set_name.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":-1.0,"scaleY":1.0,"x":377.0,"y":939.0,},
       ],"layers":[],"name":"NPC","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":true,"visible":true,},
     {"$GMRInstanceLayer":"","%Name":"Player","depth":-5000,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"instances":[

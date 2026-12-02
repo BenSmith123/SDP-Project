@@ -17,7 +17,6 @@ function get_game_controls_text()
 	--- PLAYER ---
 	Movement = WASD or arrow keys
 	Attack = Spacebar
-	F = teleport (if spellcaster)
 	
 	I = Open inventory
 	"

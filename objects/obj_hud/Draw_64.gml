@@ -26,8 +26,8 @@ draw_text_colour(44,42,global.level, c1, c2, c3, c4, image_alpha)
 
 scr_text_3()
 
-// name & class
-draw_text_colour(88,33,global.name +"       ("+global.class+")", c1, c2, c3, c4, image_alpha)
+// name
+draw_text_colour(88,33,global.name, c1, c2, c3, c4, image_alpha)
 
 
 

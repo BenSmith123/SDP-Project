@@ -34,13 +34,6 @@ function level_up()
     
 	// display message if there is one
 	level_up_display_message()
-	
-	if global.level = 10
-	{
-	    instance_create(x,y,obj_pick_class)
-	    instance_deactivate_object(obj_hud)
-	}    
-
 }
 
 

@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_player_stand",
-    "path":"sprites/spr_player_stand/spr_player_stand.yy",
+    "name":"spr_player_legacy_stand",
+    "path":"sprites/spr_player_legacy_stand/spr_player_legacy_stand.yy",
   },
   "spriteMaskId":{
     "name":"spr_player_mask",

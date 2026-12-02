@@ -10,8 +10,6 @@ initialise_globals()
 
 initialise_stored_globals() // initialise all the saved global variables
 
-initialise_player_skins()
-
 load_game() // if no save game then these variables aren't overridden
 
 game_crash_report_to_discord() // check for game crash file & post to discord

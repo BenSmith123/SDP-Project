@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_player_dead",
-    "path":"sprites/spr_player_dead/spr_player_dead.yy",
+    "name":"spr_player_legacy_dead",
+    "path":"sprites/spr_player_legacy_dead/spr_player_legacy_dead.yy",
   },
   "spriteMaskId":null,
   "visible":true,

@@ -89,8 +89,6 @@ function initialise_stored_globals()
 	global.current_player_y = -1
 
 	// player attributes
-	global.player_skin_id = 1
-	global.class = "Beginner"
 	global.name = choose("Ben", "_mo_", "zlazz0", "J3tt.0", "Vilz", "Chocolate", "N00B", "tInA")
 	global.level = 1
 	
@@ -143,8 +141,6 @@ global.stored_global_variables_list =
 	{ name: "current_player_x" },
 	{ name: "current_player_y" },
 
-	{ name: "player_skin_id" },
-	{ name: "class", type: IniType.String },
 	{ name: "name", type: IniType.String },
 	{ name: "level" },
 	{ name: "experience" },

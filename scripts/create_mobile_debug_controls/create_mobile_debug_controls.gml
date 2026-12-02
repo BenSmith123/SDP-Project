@@ -38,19 +38,6 @@ function create_mobile_debug_controls()
 		}
 	}
 	
-	function debug_change_class() 
-	{
-		global.class = choose("Hunter", "Fighter", "Spellcaster", "Ninja")
-		with (obj_player)
-		{
-			log_player_message($"Set class: {global.class}")
-			player_set_class_attributes(true)
-			player_set_skin_sprites()
-			player_set_class_attributes()
-			// instance_create(x,y,obj_pick_class)
-		}
-	}
-
 
 	var debug_controls = 
 	[
@@ -129,10 +116,6 @@ function create_mobile_debug_controls()
 				global.zoom_view = !global.zoom_view
 				initialise_views()
 			}
-		},
-		{
-			text: "Change class",
-			action: debug_change_class
 		},
 		// THIRD ROW
 		{

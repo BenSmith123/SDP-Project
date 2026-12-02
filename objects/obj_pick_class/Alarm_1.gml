@@ -1,3 +1,0 @@
-
-fade_out = true
-

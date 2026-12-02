@@ -55,7 +55,6 @@ create_drop_item_buttons = function(inv_item_index, item_details)
 		equip_button = instance_create(dialog_x_right-dialog_eighth, yy-42, obj_dialog_button_generic)
 		equip_button.font = button_font
 		equip_button.text = "Equip"
-		equip_button.disabled = global.class != selected_item_details.class
 		
 		equip_button.pressed_function = function () { equip_item() }
 	}

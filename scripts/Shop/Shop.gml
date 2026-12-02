@@ -74,10 +74,3 @@ function create_shop_items(button_height = 80, listing_offset = 0)
 	scroll_region_forsale_obj.scrollable_height = total_button_height
 }
 
-
-
-function on_purchase_skin(skin_id)
-{
-	global.player_skin_id = skin_id
-	obj_player.set_skin_sprites()
-}

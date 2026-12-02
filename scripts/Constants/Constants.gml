@@ -49,15 +49,6 @@ enum UserType
 	GM
 }
 
-enum PlayerClass
-{
-	Beginner,
-	Hunter,
-	Fighter,
-	Ninja,
-	Spellcaster
-}
-
 enum HealthColour
 {
 	Green,
