@@ -310,8 +310,10 @@ write up why.
   `archive/main-2024`, zip next to the folder.
 - `main`: gets one commit, the 2026 IDE re-save. Frozen after that.
 - `rework`: created from that commit. All phase-1 work lands here.
-- Agent branches: `rework/<item>` (e.g. `rework/w2c-fonts-outline`), one
-  per work item, PR into `rework`.
+- Agent branches: `rework-<item>` (e.g. `rework-w2c-fonts-outline`), one
+  per work item, merged into `rework` with `--no-ff` (no GitHub CLI on this
+  machine, so no PRs; `rework/<item>` is impossible while a branch named
+  `rework` exists).
 - Auto-merge rule: the agent merges its own PR when (1) Windows VM build
   succeeds, (2) `.yyp` audit passes, (3) the screenshot in the PR shows the
   item's done-when, (4) the branch is rebased on current `rework` with no
@@ -408,7 +410,13 @@ Done 2 Dec 2026:
 2. Re-save committed on `main` (f3b89f6), `rework` created from it with the
    `_local` IDE settings backup (c0e1165). Both pushed.
 
-Remaining: Ben says GO. W0 starts.
+3. GO given. W0 merged into `rework` (99b671a): CLAUDE.md, Windows build
+   tooling, docs moved here, skins/classes/player-2/teleport deleted,
+   `spr_player_*` with baked origins. Runtime on this machine is 2026.1.1.30.
+   Gotchas: all GameMaker games are `Runner.exe`, so stop/screenshot by
+   window title (`SDP Game`) only; `run-windows.ps1` builds the `Default`
+   config until W1 adds `Developer`; the IDE must stay CLOSED while agents
+   work (it clobbered the .yyp once during W0).
 
 
 ## 9. Open questions
