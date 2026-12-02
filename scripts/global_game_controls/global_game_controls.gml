@@ -48,19 +48,6 @@ function global_game_controls()
 	        level_up()
 	    }
 		
-		//if keyboard_check_pressed(ord("4")) 
-	    //{
-		//	global.max_hp = 5000
-		//	global.attack = 500
-		//	global.class = "Hunter"
-		//	global.walk_speed = 7
-		//	global.jump = 16
-			
-		//	level_up()
-			
-		//	display_banner_message("Cheater") // lol
-	    //}
-		
 		if keyboard_check_pressed(ord("4")) 
 	    {
 		    var choice = choose(obj_mob_drone,obj_ai_3)

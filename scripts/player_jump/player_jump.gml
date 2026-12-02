@@ -23,15 +23,12 @@ function player_jump()
 		vel_y = -jump
 		grounded = false
 	
-		// reset second jump for ninja class
+		// reset the double jump
 		second_jump = false
 		exit
 	}
 	else if keyboard_check_pressed(ord("W")) 
 	{
-		// spellcaster teleport
-		if has_teleport_skill { teleport(); exit }
-		
 		if second_jump == false // if hasnt already second jumped
 		{
 		    create_second_jump_fx = true

@@ -38,8 +38,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_skin_3_stand",
-    "path":"sprites/spr_skin_3_stand/spr_skin_3_stand.yy",
+    "name":"spr_npc_knight",
+    "path":"sprites/spr_npc_knight/spr_npc_knight.yy",
   },
   "spriteMaskId":null,
   "visible":true,

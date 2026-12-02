@@ -9,5 +9,3 @@ for(var i = 0; i < image_number; i++)
 	// weapon
 	draw_sprite(spr_swing_sword_basic, i, spr_x, y)
 }
-
-draw_text(x, y+60, "Swap skin <E>")

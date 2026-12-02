@@ -29,10 +29,6 @@ move_direction = "" // for when key or arrow is pressed
 can_be_hit = true // when the player can be hit again after taking damage
 can_be_hit_time = 60 // time in steps (1sec)
 start_speed = global.walk_speed
-has_teleport_skill = global.class == "Spellcaster"
-has_second_jump_skill = (global.is_game_master || global.class == "Ninja") && !has_teleport_skill
-can_teleport_to_point = false // when a block is above and close
-block_to_teleport_to = 0
 second_jump = false // see if its the players second jump
 melee_attack_range = 100
 disable_block_collision = false // used for jumping down through SLOPE blocks
@@ -50,25 +46,29 @@ move_jump_down = false
 move_attack = false
 move_temp = false // debug
 
-// set function to be accessed by other objects etc.
-set_skin_sprites = player_set_skin_sprites
-set_skin_sprites()
-player_set_class_attributes()
+sprite_stand = spr_player_stand
+sprite_walk = spr_player_walk
+sprite_jump = spr_player_jump
+sprite_jump_in_direction = spr_player_jump
+sprite_climb = spr_player_climb
+sprite_dead = spr_player_dead
+sprite_index = sprite_stand
 
+// the equipped weapon decides the attack animation, projectile and melee/ranged
 set_weapon_sprites = function()
 {
 	var equip = get_item(global.equip_item_id_primary)
-	
-	// TODO - remove this once throwing stars have an attacking sprite
-	if equip.class == "Ninja" { sprite_projectile = equip.sprite }
-		
-	if struct_exists(equip, "sprite_carrying") { sprite_carrying = equip.sprite_carrying }
-		
+	if is_undefined(equip) { exit }
+
+	sprite_attack = equip.sprite_player_attack
+	sprite_carrying = equip.sprite_carrying
+	sprite_projectile = equip.sprite_projectile
 	sprite_weapon_attack = equip.sprite_attacking
+	melee_attack = is_undefined(sprite_projectile)
+	animated_attack = sprite_get_number(sprite_attack) > 1
 	attack = global.attack * (1 + global.equip_damage_multiplier)
 }
-
-animated_attack = sprite_get_number(sprite_attack) > 1
+set_weapon_sprites()
 
 collision_tilemap = layer_tilemap_get_id("CollisionTiles")
 
@@ -99,18 +99,5 @@ check_for_heal = function()
 	else { alarm[3] = heal_time * room_speed }
 }
 
-
-teleport = function()
-{
-	if !can_teleport_to_point { exit }
-	
-	if !instance_exists(block_to_teleport_to) { exit }
-	
-	vel_y = -3
-	y = block_to_teleport_to.y-60
-	instance_create(x,y,obj_fx_teleport)
-	part_particles_create(global.fx,x,y,global.spark_fx_blue,20)
-	part_particles_create(global.fx,x,y,global.fx_flare,1)
-}
 
 check_for_heal()

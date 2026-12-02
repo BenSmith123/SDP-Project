@@ -47,7 +47,6 @@ function player_controls()
 		}
 	}
 
-	//if move_temp { teleport() } // teleport skill
 
 	// player will stop moving when key is released
 
