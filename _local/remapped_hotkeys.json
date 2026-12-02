@@ -1,0 +1,23 @@
+{
+  "$RemapCollection":"v0",
+  "Remaps":[
+    {"$Remap":"v0","Combo":[
+        {"$HotkeyCombo":"v2","Keys":"P","Modifier":"Alt",},
+      ],"Name":"Open GoTo Menu",},
+    {"$Remap":"v0","Combo":[
+        {"$HotkeyCombo":"v2","Keys":"Slash","Modifier":"Control",},
+      ],"Name":"Comment Block",},
+    {"$Remap":"v0","Combo":[
+        {"$HotkeyCombo":"v2","Keys":"Period","Modifier":"Control",},
+      ],"Name":"Uncomment Block",},
+    {"$Remap":"v0","Combo":[
+        {"$HotkeyCombo":"v2","Keys":"S","Modifier":"Alt",},
+      ],"Name":"GoToDefinitionHotkey",},
+    {"$Remap":"v0","Combo":[
+        {"$HotkeyCombo":"v2","Keys":"","Modifier":"None",},
+      ],"Name":"Create Path",},
+    {"$Remap":"v0","Combo":[
+        {"$HotkeyCombo":"v2","Keys":"","Modifier":"None",},
+      ],"Name":"Create Sprite",},
+  ],
+}
