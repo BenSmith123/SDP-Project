@@ -1,11 +1,13 @@
 {
-  "resourceType": "GMScript",
-  "resourceVersion": "1.0",
-  "name": "Particles",
-  "isCompatibility": false,
-  "isDnD": false,
-  "parent": {
-    "name": "Main",
-    "path": "folders/Scripts/Main.yy",
+  "$GMScript":"v1",
+  "%Name":"Particles",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"Particles",
+  "parent":{
+    "name":"Main",
+    "path":"folders/Scripts/Main.yy",
   },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
 }

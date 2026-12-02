@@ -1,11 +1,13 @@
 {
-  "resourceType": "GMScript",
-  "resourceVersion": "1.0",
-  "name": "collision_line_first",
-  "isCompatibility": false,
-  "isDnD": false,
-  "parent": {
-    "name": "Helpers",
-    "path": "folders/Scripts/General/Helpers.yy",
+  "$GMScript":"v1",
+  "%Name":"collision_line_first",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"collision_line_first",
+  "parent":{
+    "name":"Helpers",
+    "path":"folders/Scripts/General/Helpers.yy",
   },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
 }

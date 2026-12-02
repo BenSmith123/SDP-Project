@@ -1,11 +1,13 @@
 {
-  "resourceType": "GMScript",
-  "resourceVersion": "1.0",
-  "name": "scr_button_hover",
-  "isCompatibility": false,
-  "isDnD": false,
-  "parent": {
-    "name": "Helpers",
-    "path": "folders/Scripts/General/Helpers.yy",
+  "$GMScript":"v1",
+  "%Name":"scr_button_hover",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_button_hover",
+  "parent":{
+    "name":"Helpers",
+    "path":"folders/Scripts/General/Helpers.yy",
   },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
 }

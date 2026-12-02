@@ -1,11 +1,13 @@
 {
-  "resourceType": "GMScript",
-  "resourceVersion": "1.0",
-  "name": "ai_draw_debug_info",
-  "isCompatibility": false,
-  "isDnD": false,
-  "parent": {
-    "name": "AI",
-    "path": "folders/Scripts/AI.yy",
+  "$GMScript":"v1",
+  "%Name":"ai_draw_debug_info",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"ai_draw_debug_info",
+  "parent":{
+    "name":"AI",
+    "path":"folders/Scripts/AI.yy",
   },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
 }

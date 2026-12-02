@@ -1,11 +1,13 @@
 {
-  "resourceType": "GMScript",
-  "resourceVersion": "1.0",
-  "name": "scr_ai_spread",
-  "isCompatibility": false,
-  "isDnD": false,
-  "parent": {
-    "name": "AI",
-    "path": "folders/Scripts/AI.yy",
+  "$GMScript":"v1",
+  "%Name":"scr_ai_spread",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_ai_spread",
+  "parent":{
+    "name":"AI",
+    "path":"folders/Scripts/AI.yy",
   },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
 }

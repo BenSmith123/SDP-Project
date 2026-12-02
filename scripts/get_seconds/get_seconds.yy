@@ -1,11 +1,13 @@
 {
-  "resourceType": "GMScript",
-  "resourceVersion": "1.0",
-  "name": "get_seconds",
-  "isCompatibility": false,
-  "isDnD": false,
-  "parent": {
-    "name": "Helpers",
-    "path": "folders/Scripts/General/Helpers.yy",
+  "$GMScript":"v1",
+  "%Name":"get_seconds",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"get_seconds",
+  "parent":{
+    "name":"Helpers",
+    "path":"folders/Scripts/General/Helpers.yy",
   },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
 }

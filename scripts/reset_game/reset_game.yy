@@ -1,11 +1,13 @@
 {
-  "resourceType": "GMScript",
-  "resourceVersion": "1.0",
-  "name": "reset_game",
-  "isCompatibility": false,
-  "isDnD": false,
-  "parent": {
-    "name": "File",
-    "path": "folders/Scripts/File.yy",
+  "$GMScript":"v1",
+  "%Name":"reset_game",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"reset_game",
+  "parent":{
+    "name":"File",
+    "path":"folders/Scripts/File.yy",
   },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
 }
