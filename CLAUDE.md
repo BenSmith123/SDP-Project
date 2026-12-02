@@ -23,7 +23,9 @@ is where systems get ported from.
 - **Build & run on Windows:** `powershell -ExecutionPolicy Bypass -File _local/run-windows.ps1
   -LogPath <log>` - Igor, Windows VM target, `Default` config, launches the game window. Run it in
   the background and wait on the log; `_local/win-screenshot.ps1 -OutPath <png>` captures the
-  window. Details + gotchas in the `run-windows` skill (`.claude/skills/run-windows/SKILL.md`).
+  window. Stop the runner by window title (`SDP Game`), never `Stop-Process -Name Runner` - other
+  GameMaker games share that process name. Details + gotchas in the `run-windows` skill
+  (`.claude/skills/run-windows/SKILL.md`).
   Needs the per-project IDE cache (`%APPDATA%\GameMakerStudio2-LTS2026\Cache\GMS2CACHE\SDPproject_*`),
   created by running the project from the IDE once.
 - **Otherwise:** the GameMaker IDE Run button. There is no test suite - verification is by running

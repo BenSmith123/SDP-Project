@@ -6,7 +6,9 @@
 #
 # Usage:
 #   powershell -ExecutionPolicy Bypass -File _local/win-screenshot.ps1 -OutPath shot.png
-param([string]$OutPath = "win-shot.png")
+#   ... -Title "SDP Game"   # window-title filter (default) - other GameMaker games on this
+#                           # machine also run as Runner.exe, so never match by process name alone
+param([string]$OutPath = "win-shot.png", [string]$Title = "SDP Game")
 
 $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.Drawing
@@ -23,7 +25,7 @@ public class WCap {
 $h = [IntPtr]::Zero; $r = New-Object WCap+RECT; $w = 0; $ht = 0; $stable = 0
 for ($i = 0; $i -lt 90; $i++) {
   $p = Get-Process -Name "Runner" -ErrorAction SilentlyContinue |
-       Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+       Where-Object { $_.MainWindowHandle -ne 0 -and $_.MainWindowTitle -like "*$Title*" } | Select-Object -First 1
   if ($p) {
     $h = $p.MainWindowHandle
     [WCap]::GetWindowRect($h, [ref]$r) | Out-Null

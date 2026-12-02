@@ -36,9 +36,12 @@ until grep -q -E "Total memory used|Error :|Fatal error|Igor complete" "$SCRATCH
 ## Screenshot the running game
 
 The window can't be driven programmatically (no clicking), but it can be
-captured. `_local/win-screenshot.ps1` finds the `Runner` process window, waits
-for a stable non-zero rect (the game resizes its window at boot), foregrounds
-it, and saves a PNG. Then Read the PNG.
+captured. `_local/win-screenshot.ps1` finds the `Runner` window titled
+`SDP Game` (`-Title` overrides; the title filter matters because other games'
+runners may be open), waits for a stable non-zero rect (the game resizes its
+window at boot), foregrounds it, and saves a PNG. Then Read the PNG. Capture
+within a few seconds of `Total memory used` - another window raised over the
+game later ends up in the capture.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File _local/win-screenshot.ps1 -OutPath "$SCRATCHPAD/win-shot.png"
@@ -51,9 +54,20 @@ Create (marked `// TEMP`) and remove it after.
 
 ## Stop
 
-Close the game window, or `Get-Process -Name Runner | Stop-Process -Force`. The
-background command then completes - a game crash still exits non-zero on the
-runner, so check the log for `ERROR in action number`, don't just trust the code.
+Stop the SDP runner **by PID, never by process name** - every GameMaker game on
+this machine runs as `Runner.exe`, and other sessions may have their own game
+open at the same time (seen 2 Dec 2026: an ElectroBall runner alongside SDP;
+a name-based kill from another session also ended SDP runs early):
+
+```powershell
+Get-Process -Name Runner | Where-Object { $_.MainWindowTitle -like '*SDP Game*' } | Stop-Process -Force
+```
+
+The background build command then completes (non-zero exit after a kill is
+expected). A game crash also exits non-zero, so check the log for
+`ERROR in action number` rather than trusting the exit code. `###game_end###0`
+right after `Entering main loop.` with nothing else means the window was closed
+from outside, not a crash.
 
 ## Build config
 

@@ -37,10 +37,7 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":{
-    "name":"spr_npc_knight",
-    "path":"sprites/spr_npc_knight/spr_npc_knight.yy",
-  },
+  "spriteId":null,
   "spriteMaskId":null,
   "visible":true,
 }
