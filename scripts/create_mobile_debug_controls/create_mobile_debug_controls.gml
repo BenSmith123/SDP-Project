@@ -49,6 +49,7 @@ function create_mobile_debug_controls()
 		},
 		{ text: "Kill all mobs", action: function() { debug_kill_all_mobs() } },
 		{ text: "Toggle full view", action: function() { debug_toggle_full_view() } },
+		{ text: "Zoom -", action: function() { print("cam zoom ", camera_adjust_zoom(-0.25)) } },
 
 		// column 3 - player (dev builds only)
 		{ text: "Level up", action: function() { debug_level_up() }, disabled: !is_developer_mode },
@@ -57,12 +58,13 @@ function create_mobile_debug_controls()
 		{ text: "Random inventory", action: function() { debug_random_inventory() }, disabled: !is_developer_mode },
 		{ text: "Slow-mo", action: function() { debug_toggle_slowmo() }, disabled: !is_developer_mode },
 		{ text: "CRASH GAME", action: function() { debug_crash_game() }, disabled: !is_developer_mode },
+		{ text: "Zoom +", action: function() { print("cam zoom ", camera_adjust_zoom(0.25)) } },
 	]
 
 	var column_gap = screen_w / 5
 	var start_y = 150
 	var y_gap = 64
-	var buttons_per_column = 6
+	var buttons_per_column = 7
 
 	for (var i = 0; i < array_length(debug_buttons); i++)
 	{
@@ -79,10 +81,10 @@ function create_mobile_debug_controls()
 
 function debug_random_inventory()
 {
-	global.coins += 1_000_000
+	store.game.coins += 1_000_000
 	var full_inventory = [[ItemId.BasicSword, 1], [ItemId.BasicBow, 1], [ItemId.BasicShuriken, 1], [0, 4], [1, 2], [2, 20], [3, 8], [4, 1], [5, 8], [6, 1], [7, 1], [8, 1], [9, 1]]
 	var full = choose(true, false)
-	global.inventory_array = full ? full_inventory : [[5, 4]]
+	store.game.inventory_array = full ? full_inventory : [[5, 4]]
 	log_player_message(full ? "FULL INVENTORY" : "1 ITEM")
 }
 

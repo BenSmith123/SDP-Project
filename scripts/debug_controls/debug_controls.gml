@@ -1,4 +1,6 @@
-/// @description dev-only hotkeys - ran by global_game_controls every step. Keep clear of the
+	// camera zoom: - / = on the main row (189 / 187) or the numpad
+	if keyboard_check_pressed(189) || keyboard_check_pressed(vk_subtract) { print("cam zoom ", camera_adjust_zoom(-0.25)) }
+	if keyboard_check_pressed(187) || keyboard_check_pressed(vk_add) { print("cam zoom ", camera_adjust_zoom(0.25)) }/// @description dev-only hotkeys - ran by global_game_controls every step. Keep clear of the
 ///   player keys (WASD, arrows, space, E, F, I, P); the mobile debug menu uses the same functions
 function debug_controls()
 {

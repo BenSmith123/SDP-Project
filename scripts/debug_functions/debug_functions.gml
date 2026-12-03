@@ -17,25 +17,25 @@ function debug_teleport_player(target_x, target_y)
 /// @description default amount is exactly what's left to the next level
 function debug_give_exp(amount = undefined)
 {
-	if is_undefined(amount) { amount = max(1, global.max_exp - global.experience) }
-	global.experience += amount
-	global.total_experience += amount
+	if is_undefined(amount) { amount = max(1, store.game.max_exp - store.game.experience) }
+	store.game.experience += amount
+	store.game.statistics.total_experience += amount
 	log_player_message($"+{amount} experience (debug)")
-	if global.experience >= global.max_exp { level_up() }
-	print($"gave {amount} exp -> level {global.level}, {global.experience}/{global.max_exp}")
+	if store.game.experience >= store.game.max_exp { level_up() }
+	print($"gave {amount} exp -> level {store.game.level}, {store.game.experience}/{store.game.max_exp}")
 }
 
 function debug_give_coins(amount = 1000)
 {
-	global.coins += amount
+	store.game.coins += amount
 	log_player_message($"+{amount} coins (debug)")
-	print($"gave {amount} coins -> {global.coins}")
+	print($"gave {amount} coins -> {store.game.coins}")
 }
 
 function debug_level_up()
 {
 	level_up()
-	print($"level up -> {global.level}")
+	print($"level up -> {store.game.level}")
 }
 
 /// @description cycles the small mob types so each gets a look
@@ -73,12 +73,11 @@ function debug_reload_map()
 	room_restart()
 }
 
-/// @description whole room on screen (player_camera reads the flag); the restart resets the view ports
+/// @description whole room on screen - player_camera reapplies the view every step, so no restart
 function debug_toggle_full_view()
 {
 	global.debug.show_full_view = !global.debug.show_full_view
 	print("full view ", global.debug.show_full_view ? "ON" : "OFF")
-	room_restart()
 }
 
 /// @description emulate the other device class (touch controls, mobile view) - session only

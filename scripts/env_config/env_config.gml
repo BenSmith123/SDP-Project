@@ -36,7 +36,7 @@ function set_environment_config()
 	global.debug =
 	{
 		show_full_view: false, // show the whole room (F2)
-		zoom: 1, // camera zoom multiplier for the debug zoom keys - for the camera to read once W2b lands it
+		zoom: 1, // camera zoom multiplier (camera_adjust_zoom: debug - / = keys, mobile debug menu)
 		spawn_mob_index: -1 // debug_spawn_mob cycles the small-mob list from here
 	}
 
