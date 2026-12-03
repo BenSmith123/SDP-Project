@@ -593,6 +593,33 @@ All in `scripts/GameTuning/GameTuning.gml` (`global.tuning`), live after a Run:
   walk-away; nametags, health bars, damage numbers, banners; F9 fullscreen
   keeps the 1280x720 GUI framing.
 
+### Round 1 gate notes (3 Dec 2026)
+
+Ben's notes from the gate play, done on `rework-w5-gate-notes`:
+
+- Nametags back to the pre-rework Arial 12 / 12 bold (`draw_nametag` with its
+  `bold` parameter again - `parent_npc` / `obj_seeker` had been passing `true`
+  into the colour slot), pill 20px high hugging the text, outline kept.
+- `obj_hud` text outlined (`draw_text_outline_colour`), same Arial 20 bold /
+  12 bold fonts and positions. `obj_coin_display` is shop-dialog only, untouched.
+- Stats dialog button reads "Reset (n)" (`stats_respec` keeps its name).
+- Map / level-up banner text `font_body_small` (20) instead of `font_main_small` (28).
+- NPC speech bubble: black Arial 12, no outline, measured with the same font.
+- Player skins back as placeholders: `spr_skin_1-3_*` restored from c0e1165 with
+  baked origins (x = w/2, y = h - 34, dead y = h/2 + 12, the old swing x
+  offsets for Shadow +10 / Knight +8) under `folders/Sprites/Player/skins`,
+  `scripts/Skins` (`global.skins`, `skin_sprite`, `skin_attack_sprite`,
+  `player_apply_skin`, `skin_next`), `store.meta.skin` random on a new game and
+  kept by `0` reset, `K` / mobile debug "Next skin" cycles, `obj_ai_3` rolls a
+  random skin. Items still name attack animations as `spr_player_*` and
+  `skin_attack_sprite` maps them onto the skin.
+- Drones: `spr_mob_drone` / `spr_mob_drone_commander` origins back at the art's
+  feet; the hover is `hover_height` (10 / 14) applied in `ai_parent` Draw only
+  (body, flash, thrust, health bar, bullet spawn). Drops: `mob_drop_spawn` starts
+  at `bbox_bottom` and nudges up out of any `obj_block` (a drop that starts
+  embedded had its speed zeroed by `basic_collision_and_gravity` and stayed in
+  the floor).
+
 ## 9. Open questions
 
 (Moved to section 2 as answered. Agents stop on anything listed here.)
