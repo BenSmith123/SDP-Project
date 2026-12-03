@@ -210,8 +210,6 @@
     {"name":"__init_view","order":7,"path":"scripts/__init_view/__init_view.yy",},
     {"name":"__joystick_2_gamepad","order":7,"path":"scripts/__joystick_2_gamepad/__joystick_2_gamepad.yy",},
     {"name":"__view_get","order":1,"path":"scripts/__view_get/__view_get.yy",},
-    {"name":"__view_set_internal","order":5,"path":"scripts/__view_set_internal/__view_set_internal.yy",},
-    {"name":"__view_set","order":3,"path":"scripts/__view_set/__view_set.yy",},
     {"name":"ai_draw_debug_info","order":1,"path":"scripts/ai_draw_debug_info/ai_draw_debug_info.yy",},
     {"name":"Bank","order":9,"path":"scripts/Bank/Bank.yy",},
     {"name":"basic_collision_and_gravity","order":4,"path":"scripts/basic_collision_and_gravity/basic_collision_and_gravity.yy",},
