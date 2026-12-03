@@ -15,7 +15,7 @@ heal_time = 0 // seconds
 heal_amount = 0
 
 aggressive = true // move/attack an enemy when unprovoked
-can_be_knockedback = true
+knockback_resist = 0
 can_be_stunned = false
 
 // skill

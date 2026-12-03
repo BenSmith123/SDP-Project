@@ -1,20 +1,22 @@
 /// @description handle sprites
 
-if attacking == true 
-{ 
+if (hit_stop > 0) { exit } // frozen on the hit frame
+
+if attacking == true
+{
 	sprite_index = sprite_attack
 	if stay_while_attacking { stay = true }
-	
+
 	if animated_attack
 	{
 		mob_attack_perform_animated()
 	}
-	
+
 	exit
 }
 
 
-if stunned 
+if stunned
 {
 	sprite_index = sprite_hit
 	image_index = 0

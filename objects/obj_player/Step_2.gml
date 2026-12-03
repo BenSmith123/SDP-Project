@@ -1,5 +1,12 @@
 ///description - handle sprites!
 
+// hold the hit frame - every branch below sets image_speed again
+if (hit_stop > 0)
+{
+	image_speed = 0
+	exit
+}
+
 if is_on_ladder
 {
 	sprite_index = sprite_climb
@@ -12,10 +19,10 @@ if is_on_ladder
 if attacking
 {
     sprite_index = sprite_attack
-	image_speed = 0.2 
+	image_speed = 0.2 * player_attack_speed_mult()
 
 	// create projectile or do damage on last frame
-	var animation_end = image_index == image_number-1
+	var animation_end = image_index >= image_number - 1 // >= : a fast attack can skip the exact frame
 	if animation_end
 	{
 		player_attack_execute()
