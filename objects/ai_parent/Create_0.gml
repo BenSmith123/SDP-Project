@@ -100,6 +100,7 @@ sprite_projectile = spr_projectile_laser
 projectile_obj = obj_projectile_mob_basic
 
 animated_death = false
+dead_blend = c_white // tint for the dead body - mobs without a dead sprite reuse their live one darkened
 
 image_speed = 0.1
 // friction = 0.25

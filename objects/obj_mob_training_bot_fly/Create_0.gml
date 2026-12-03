@@ -31,9 +31,7 @@ sprite_stand = sprite_index
 sprite_hit = sprite_index
 sprite_walk = sprite_index
 sprite_jump = sprite_index
-sprite_dead = spr_mob_training_bot_2_dead
+sprite_dead = spr_mob_blob_purple_dead
 sprite_attack = sprite_index
-
-image_speed = 1
 
 mob_after_initialised() // don't remove

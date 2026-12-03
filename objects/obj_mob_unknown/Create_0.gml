@@ -30,13 +30,11 @@ detect_distance = 360 // how far can an ai spot a player
 health_run_percent = 20 // percent that health has to be before running away
 do_damage_frame = 5 // image index of animation on when to deal the damage (only for animated attacks)
 
-sprite_stand = spr_mob_4_stand
-sprite_walk = spr_mob_4_walk
-sprite_jump = spr_mob_4_stand
-sprite_dead = spr_mob_4_dead
-sprite_attack = spr_mob_4_attack
+sprite_stand = spr_mob_spider_poison
+sprite_walk = spr_mob_spider_poison
+sprite_jump = spr_mob_spider_poison
+sprite_dead = spr_mob_spider_poison_dead
+sprite_attack = spr_mob_spider_poison
 sprite_projectile = spr_bullet_2
-
-image_speed = 0.3
 
 mob_after_initialised() // don't remove
