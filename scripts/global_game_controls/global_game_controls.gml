@@ -1,107 +1,30 @@
-/// @description  debug game controls - ran by obj_controller
+/// @description global keyboard controls - ran by obj_controller every step (all builds).
+///   Dev-only hotkeys live in debug_controls
 function global_game_controls()
 {
-	
-	if !is_developer_mode { exit }
-	
-	// TEMP DEBUG
-	if keyboard_check_pressed(ord("E"))
+	// close an open dialog first; quitting stays dev-only until the input layer lands
+	if keyboard_check_pressed(vk_escape)
 	{
-
-		// test snow
-		// with (obj_player) { friction_power = 0.05 }
-		
-		// test_player_skill()
-
-		//log_player_message("Testing message - 4573")
-		//room_goto(room1)
-		//show_message(global.inventory_array)
-		//inventory_add(ItemId.DronePiece)
-		
-		//		var _fx_tint = fx_create("_filter_tintfilter");
-		//fx_set_parameter(_fx_tint, "g_TintCol", [1, 0, 0, 1]);
-
-		////fx_set_single_layer(_fx_tint, true)
-		//layer_set_fx("Blocks", _fx_tint);
-
-		//var layer_fx = layer_get_fx("Blocks");
-
-		//    if (layer_fx != -1)
-		//    {
-		//        if (fx_get_name(layer_fx) == "_filter_tintfilter")
-		//        {   
-		//			fx_set_single_layer(layer_fx, true)
-		//            fx_set_parameter(layer_fx, "g_TintCol", [0, 0, 1, 1]);
-		//        }
-		//    }
+		if instance_exists(parent_dialog) { instance_destroy(parent_dialog) }
+		else if is_developer_mode
+		{
+			save_game()
+			game_end()
+		}
 	}
 
-	if keyboard_check_pressed(ord("1")) { is_show_debug = !is_show_debug }
-    
-	if instance_exists(obj_player)
+	if keyboard_check_pressed(vk_f1)
 	{
-		if keyboard_check_pressed(ord("2")) { obj_player.x = mouse_x; obj_player.y = mouse_y }
-
-	    if keyboard_check_pressed(ord("3")) 
-	    {
-			global.max_hp = 1000
-	        level_up()
-	    }
-		
-		if keyboard_check_pressed(ord("4")) 
-	    {
-		    var choice = choose(obj_mob_drone,obj_ai_3)
-		    instance_create(mouse_x,mouse_y,choice)
-	    }
-		
-		// TEMP - function keys don't work on Mac, use instead
-		if keyboard_check_pressed(ord("5")) { move_to_map(true) }
-		if keyboard_check_pressed(ord("6")) { move_to_map() }
-		
-		
-		if keyboard_check_pressed(ord("M"))
-	    {
-			global.device_type = is_desktop()
-				? DeviceType.Mobile
-				: DeviceType.Desktop
-
-			initialise_game_display()
-			room_restart()
-	    }
-		
+		show_message_async(get_game_controls_text() + (is_developer_mode ? get_game_debug_controls_text() : ""))
 	}
-	
-	// hard reset game
-	if keyboard_check_pressed(ord("0")) { reset_game() }
-        
-    
-	if keyboard_check_pressed(vk_f1) {show_message_async(get_game_controls_text() + get_game_debug_controls_text())}
 
-	if keyboard_check_pressed(vk_f2) { global.debug.show_full_view = !global.debug.show_full_view; room_restart() }
-	
-	if keyboard_check_pressed(vk_f9) 
-	{ 
-		global.desktop_fullscreen = !global.desktop_fullscreen
+	if keyboard_check_pressed(vk_f9)
+	{
+		store.settings.fullscreen = !store.settings.fullscreen
+		store_mirror_sync() // W2a mirror - Display still reads global.desktop_fullscreen until W3 drops the mirrors
 		initialise_game_display()
 		initialise_views()
 	}
-    
-	if keyboard_check_pressed(vk_f10) { global.came_from_left_map = false; move_to_map(true) }
-	
-	if keyboard_check_pressed(vk_f11) { global.came_from_left_map = true; move_to_map() }
 
-	if keyboard_check_pressed(vk_f12) { game_restart() }
-    
-	if keyboard_check_pressed(vk_escape) 
-	{
-		if instance_exists(parent_dialog) { instance_destroy(parent_dialog) exit }
-		save_game()
-		game_end()
-	}
-		
-		
-    
-
-	// instance_deactivate_region(view_xview[0],view_yview[0],screen_w,screen_h,false,true)
-
+	debug_controls()
 }
