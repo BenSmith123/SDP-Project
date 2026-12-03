@@ -10,8 +10,8 @@ function initialise_game_display()
 
 	if (is_desktop())
 	{
-		window_set_fullscreen(global.desktop_fullscreen)
-		if (!global.desktop_fullscreen)
+		window_set_fullscreen(store.settings.fullscreen)
+		if (!store.settings.fullscreen)
 		{
 			// window_get_width() lags a resize in the same step - use the requested size
 			present_w = global.desktop_default_width

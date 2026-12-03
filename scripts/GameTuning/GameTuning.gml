@@ -7,16 +7,8 @@ function load_game_tuning()
 {
 	global.tuning = {
 		player: {
-			// fresh-save base stats (initialise_stored_globals) - W3b's stat system replaces these
-			max_hp: 30,
-			attack: 6,
-			defence: 0,
-			accuracy: 0,
-			jump: 14,
-			walk_speed: 4,
 			heal_time: 7,  // seconds between passive heals
 			heal_amount: 10,
-			equip_damage_multiplier: 0,
 
 			// movement (obj_player - cached into instance vars in Create)
 			friction_power: 0.5, // horizontal velocity lost per step on the ground (quartered in the air). NOTE - 1 may make the player face the wrong way after moving
@@ -37,6 +29,20 @@ function load_game_tuning()
 			projectile_target_distance: 500,  // auto-aim range for ranged attacks
 			hit_knockback_x: 5,               // shove away from whatever hit the player
 			hit_knockback_y: -8
+		},
+		stats: {
+			// the player's stat model (scripts/Stats, design doc 7a):
+			//   final = (base + level growth + allocated x per_point + gear/effect adds) x gear/effect mults
+			// points are the growth axis - a level alone only adds hp_per_level, so an unspent build still
+			// gets a little sturdier. Allocation lives in store.stats, respec is free (stats_respec)
+			points_per_level: 3,
+			hp_per_level: 2,
+			crit_multiplier: 1.5, // damage x this on a crit (roll_player_damage)
+			keys: ["hp", "damage", "attack_speed", "defence", "crit", "jump", "move_speed", "projectile_speed", "knockback", "pickup_range"],
+			// units: hp/damage/defence flat, jump/move_speed px per step, pickup_range px,
+			// attack_speed/projectile_speed/knockback multipliers (1 = normal), crit a 0-1 chance
+			base:      { hp: 30, damage: 6, attack_speed: 1,    defence: 0, crit: 0,    jump: 14,  move_speed: 4,    projectile_speed: 1,    knockback: 1,    pickup_range: 40 },
+			per_point: { hp: 5,  damage: 1, attack_speed: 0.03, defence: 1, crit: 0.01, jump: 0.3, move_speed: 0.15, projectile_speed: 0.04, knockback: 0.05, pickup_range: 8 }
 		},
 		physics: {
 			gravity: 0.5,         // apply_gravity - mobs, coins, drops, projectiles
@@ -99,14 +105,14 @@ function load_game_tuning()
 		level: {
 			max_level: 100,
 			starting_max_exp: 10,
-			// per-level gains - the highest tier whose from_level <= the level being left
-			// applies (level_up_increase_stats). attack_per_level adds level x that on top of attack
+			// exp curve - the highest tier whose from_level <= the level being left adds its max_exp
+			// (level_up). Stat growth is points only (tuning.stats)
 			tiers: [
-				{ from_level: 1,  stat_points: 0,  max_exp: 10,  max_hp: 0,  attack: 0,  attack_per_level: 0, defence: 0, accuracy: 0 },
-				{ from_level: 5,  stat_points: 8,  max_exp: 20,  max_hp: 0,  attack: 0,  attack_per_level: 0, defence: 0, accuracy: 0 },
-				{ from_level: 11, stat_points: 10, max_exp: 100, max_hp: 0,  attack: 10, attack_per_level: 0, defence: 1, accuracy: 0 },
-				{ from_level: 21, stat_points: 0,  max_exp: 200, max_hp: 5,  attack: 15, attack_per_level: 0, defence: 2, accuracy: 2 }, // stat points stop - auto-assigned from here
-				{ from_level: 31, stat_points: 0,  max_exp: 400, max_hp: 10, attack: 0,  attack_per_level: 1, defence: 3, accuracy: 4 }
+				{ from_level: 1,  max_exp: 10 },
+				{ from_level: 5,  max_exp: 20 },
+				{ from_level: 11, max_exp: 100 },
+				{ from_level: 21, max_exp: 200 },
+				{ from_level: 31, max_exp: 400 }
 			]
 		},
 		death: {

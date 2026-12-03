@@ -1,12 +1,12 @@
 {
   "$GMScript":"v1",
-  "%Name":"update_player_stats",
+  "%Name":"StatusEffect",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"update_player_stats",
+  "name":"StatusEffect",
   "parent":{
-    "name":"Player",
-    "path":"folders/Scripts/Player.yy",
+    "name":"Scripts",
+    "path":"folders/Scripts.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

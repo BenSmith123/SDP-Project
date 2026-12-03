@@ -1,94 +1,37 @@
+// the stat screen (design doc 7a): one row per tuning.stats.keys with its final value, the
+// base + points + gear breakdown and a -/+ button; unspent points on top, free respec at the bottom
+
+dialog_height = 520
+dialog_y_top = (screen_h - dialog_height) / 2
 
 event_inherited()
 
 title = $"{store.meta.name}'s stats"
 
-var button_left_x = dialog_center_x + 90
-var button_right_x = dialog_center_x + 282
+row_start_y = dialog_y_top + 140
+row_height = 34
+label_x = dialog_x_left + 36
+value_x = dialog_center_x - 60   // final value, right-aligned
+breakdown_x = dialog_center_x - 36 // base + points + gear, left-aligned
+minus_x = dialog_x_right - 136
+plus_x = dialog_x_right - 64
+points_y = dialog_y_top + 80
+respec_y = dialog_y_top + dialog_height - 40
 
-var stats_start_y = dialog_y_top+112
-var stat_y = stats_start_y
-
-var button_width = 32
-var button_height = 32
-
-var stats = 
-[
-	{
-		global_var_name: "max_hp",
-		min_value: 30,
-		label: "Health"
-	},
-	{
-		global_var_name: "max_hp",
-		label: ""
-	},
-	{
-		global_var_name: "attack",
-		min_value: 1,
-		label: "Attack"
-	},
-	{
-		global_var_name: "attack",
-		label: ""
-	},
-	{
-		global_var_name: "defence",
-		min_value: 0,
-		label: "Defence"
-	},
-	{
-		global_var_name: "defence",
-		label: ""
-	},
-	{
-		global_var_name: "accuracy",
-		min_value: 0,
-		label: "Accuracy"
-	},
-	{
-		global_var_name: "accuracy",
-		label: ""
-	},
-	{
-		global_var_name: "heal_amount",
-		min_value: 0,
-		label: "Heal amount"
-	},
-	{
-		global_var_name: "heal_amount",
-		label: ""
-	}
-]
-
-for (var i = 0; i < array_length(stats); i++)
+var keys = stats_keys()
+for (var i = 0; i < array_length(keys); i++)
 {
-	var is_plus_button = i % 2 == 1
-	
-	var x_pos = is_plus_button
-		? button_right_x
-		: button_left_x
-	
-	var button = instance_create(x_pos, stat_y, obj_dialog_stat_button)
-	button.text = is_plus_button ? "+" : "-"
-	button.is_plus_button = is_plus_button
-	
-	
-	var stat_button = stats[i]
+	var row_y = row_start_y + i * row_height
 
-	button.label = stat_button.label
-	button.global_var_name = stat_button.global_var_name
-	
-	
-	// reset position every second button
-	if is_plus_button
-	{
-		stat_y += 56
-	}
-	else
-	{
-		// only minus buttons have a min value
-		button.min_value = stat_button.min_value
-	}
-	
+	var minus = instance_create(minus_x, row_y, obj_dialog_stat_button)
+	minus.kind = "minus"
+	minus.stat_key = keys[i]
+
+	var plus = instance_create(plus_x, row_y, obj_dialog_stat_button)
+	plus.kind = "plus"
+	plus.stat_key = keys[i]
 }
+
+var respec = instance_create(dialog_center_x, respec_y, obj_dialog_stat_button)
+respec.kind = "respec"
+respec.width = 220

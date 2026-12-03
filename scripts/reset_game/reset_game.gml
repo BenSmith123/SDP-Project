@@ -7,7 +7,6 @@ function reset_game()
 	initialise_store()
 	store.meta = meta
 	store.settings = settings
-	store_mirror_seed() // W2a mirror - remove in W3
 
 	// write_save_file, not save_game - the live player's position must not survive the reset
 	write_save_file()
