@@ -35,5 +35,4 @@ function debug_controls()
 	if keyboard_check_pressed(vk_f11) { global.came_from_left_map = true; move_to_map() }
 	if keyboard_check_pressed(vk_f12) { game_restart() }
 
-	if keyboard_check_pressed(ord("X")) { debug_crash_game() } // TEMP - crash path test, remove
 }
