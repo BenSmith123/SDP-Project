@@ -5,21 +5,59 @@ player_set_start_position()
 // store room for when game is next loaded
 store.game.current_map_name = room_get_name(room)
 
-//if is_mobile() {
-instance_create(screen_w * 0.8, 32, obj_button_open_inventory)
-instance_create(screen_w * 0.7, 32, obj_button_open_stats)
-instance_create(screen_w * 0.6, 32, obj_button_open_debug)
-
-if store.settings.joystick_enabled { instance_create(x,y,obj_joystick) }
-
 var tune = global.tuning.player
 
 state = "-" // temporary (testing)
 collision_distance = tune.collision_distance // for when player is about to hit a block
 
-hp = store.game.hp_last
+// STATS (scripts/Stats) - stat_mods holds only timed effects (StatusEffect); gear is re-derived from
+// the store on every recompute. W3c reads attack_speed_mult / projectile_speed_mult / knockback_mult /
+// pickup_range / crit / damage; attack + accuracy stay as aliases until player_attack moves to roll_player_damage
+stat_mods = []
+stats_final = {}
+max_hp = stats_compute(store.stats.allocated, store.game.level).hp // before the first recompute, so a saved hp is not topped up
+hp = min(store.game.hp_last, max_hp)
+heal_time = tune.heal_time // seconds
+heal_amount = tune.heal_amount
 
-update_player_stats() // set all stats
+add_stat_mod = function(mod)
+{
+	array_push(stat_mods, mod)
+	recompute_stats()
+	return mod
+}
+
+remove_stat_mod = function(mod)
+{
+	var i = array_get_index(stat_mods, mod)
+	if (i >= 0) { array_delete(stat_mods, i, 1) }
+	recompute_stats()
+}
+
+recompute_stats = function()
+{
+	var previous_max_hp = max_hp
+	stats_final = stats_compute(store.stats.allocated, store.game.level, stat_mods)
+
+	max_hp = stats_final.hp
+	damage = stats_final.damage
+	defence = stats_final.defence
+	crit = stats_final.crit
+	jump = stats_final.jump
+	walk_speed = stats_final.move_speed // horizontal movement speed (px per step)
+	attack_speed_mult = stats_final.attack_speed
+	projectile_speed_mult = stats_final.projectile_speed
+	knockback_mult = stats_final.knockback
+	pickup_range = stats_final.pickup_range
+
+	attack = damage // legacy aliases - calculate_damage(attack, accuracy, ...) callers
+	accuracy = 0
+
+	// a bigger pool fills the difference; a smaller one never leaves hp above the cap
+	if (max_hp > previous_max_hp) { hp += max_hp - previous_max_hp }
+	hp = min(hp, max_hp)
+}
+recompute_stats()
 
 // IN-GAME
 
@@ -30,7 +68,6 @@ attacking = false
 move_direction = "" // for when key or arrow is pressed
 can_be_hit = true // when the player can be hit again after taking damage
 can_be_hit_time = tune.can_be_hit_time // steps
-start_speed = store.game.walk_speed
 second_jump = false // see if its the players second jump
 melee_attack_range = tune.melee_attack_range
 disable_block_collision = false // used for jumping down through SLOPE blocks
@@ -68,7 +105,6 @@ set_weapon_sprites = function()
 	sprite_weapon_attack = equip.sprite_attacking
 	melee_attack = is_undefined(sprite_projectile)
 	animated_attack = sprite_get_number(sprite_attack) > 1
-	attack = store.game.attack * (1 + store.game.equip_damage_multiplier)
 }
 set_weapon_sprites()
 

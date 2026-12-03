@@ -1,6 +1,8 @@
 ///@description - load: restores saved keys into the store, only writing keys the current store has (version safety)
 function apply_save_data(data)
 {
+	migrate_save_data(data) // pre-W3b layouts (scripts/Store)
+
 	var store_names = struct_get_names(data)
 
 	for (var i = 0; i < array_length(store_names); i++)

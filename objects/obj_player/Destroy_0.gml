@@ -20,7 +20,7 @@ store.game.current_map_name = global.respawn_map_name
 store.game.current_player_x = -1
 global.player_is_respawning = true
 
-store.game.hp_last = store.game.max_hp // max hp for next spawn
+store.game.hp_last = max_hp // next spawn starts full
 
 var dead_body = instance_create(x,y,obj_player_dead)
 dead_body.sprite_index = sprite_dead

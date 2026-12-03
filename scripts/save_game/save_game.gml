@@ -2,8 +2,6 @@ function save_game()
 {
 	if global.skip_save { exit }
 
-	store_mirror_sync() // W2a mirror - remove in W3
-
 	// where to put the player on the next boot
 	if instance_exists(obj_player) && obj_player.hp > 0
 	{

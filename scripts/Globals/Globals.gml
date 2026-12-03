@@ -20,8 +20,6 @@ function initialise_globals()
 
 	set_environment_config()
 
-	global.error = "" // shown on the debug overlay
-
 	// STORE + SAVE FILE - before the display, which reads the saved fullscreen / zoom settings
 	var save_file_id = "v001" // change this to force reset a users game save on install
 	global.save_file_name = "save_" + save_file_id
@@ -29,7 +27,6 @@ function initialise_globals()
 
 	initialise_store()
 	load_game()
-	store_mirror_seed() // W2a mirror - remove in W3
 
 	// DISPLAY
 	// default window resolution without fullscreen

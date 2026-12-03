@@ -21,7 +21,6 @@ function global_game_controls()
 	if keyboard_check_pressed(vk_f9)
 	{
 		store.settings.fullscreen = !store.settings.fullscreen
-		store_mirror_sync() // W2a mirror - Display still reads global.desktop_fullscreen until W3 drops the mirrors
 		initialise_game_display()
 		initialise_views()
 	}

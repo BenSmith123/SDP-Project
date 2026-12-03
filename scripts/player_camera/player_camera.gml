@@ -34,7 +34,7 @@ function camera_debug_zoom()
 // effective zoom: the zoom_view setting (mobile default, shows less world) times the debug zoom
 function camera_zoom()
 {
-	var view_zoom = global.zoom_view ? 1 / global.tuning.camera.zoom_view_scale : 1
+	var view_zoom = store.settings.zoom_view ? 1 / global.tuning.camera.zoom_view_scale : 1
 	return view_zoom * camera_debug_zoom()
 }
 
@@ -68,7 +68,7 @@ function camera_clamp_axis(value, max_value)
 function camera_max_y()
 {
 	var tune = global.tuning.camera
-	return room_height - view_h - (global.zoom_view ? tune.zoom_view_y_offset : 0)
+	return room_height - view_h - (store.settings.zoom_view ? tune.zoom_view_y_offset : 0)
 }
 
 function camera_scroll_parallax(cam_x)
