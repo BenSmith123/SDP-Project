@@ -12,7 +12,7 @@ var dialog_already_open = instance_exists(parent_dialog) // inventory etc.
 
 can_interact = player_is_in_range && !dialog_already_open
 
-if !player_is_in_range { instance_destroy(dialog_obj) }
+if (!player_is_in_range && instance_exists(dialog_obj)) { instance_destroy(dialog_obj) }
 
 if can_interact == false 
 { 

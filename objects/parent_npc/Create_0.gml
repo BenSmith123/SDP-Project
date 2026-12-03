@@ -11,4 +11,4 @@ text_bubble = noone
 // interact if player is close
 can_interact = false
 
-dialog_obj = 0 // track the dialog created by NPC's so it can be closed if player walks away
+dialog_obj = noone // the dialog this NPC opened, closed when the player walks away. NOT 0: instance_destroy(0) kills every instance of object index 0 (ai_parent)
