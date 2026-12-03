@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"draw_health_bar_small",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"draw_health_bar_small",
+  "parent":{
+    "name":"Helpers",
+    "path":"folders/Scripts/General/Helpers.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

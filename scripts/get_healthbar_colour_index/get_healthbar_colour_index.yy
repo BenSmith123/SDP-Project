@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"get_healthbar_colour_index",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"get_healthbar_colour_index",
+  "parent":{
+    "name":"Helpers",
+    "path":"folders/Scripts/General/Helpers.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
