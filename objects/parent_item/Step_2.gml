@@ -10,8 +10,8 @@ if place_meeting(x,y,obj_player)
 	if item_added
 	{
 		// stats
-		if item_details.rarity == ItemRarity.Legendary { global.legendary_items_found += 1 }
-		global.total_items_picked_up += 1
+		if item_details.rarity == ItemRarity.Legendary { store.game.statistics.legendary_items_found += 1 }
+		store.game.statistics.total_items_picked_up += 1
 		
 		instance_destroy() 
 	}

@@ -1,4 +1,4 @@
-// everything is stored in the 'global.inventory_array' as an array of arrays:
+// everything is stored in the 'store.game.inventory_array' as an array of arrays:
 // 0 = item ID
 // 1 = quantity
 // e.g. [[4, 32]] 
@@ -8,16 +8,16 @@
 ///@description
 function inventory_remove_by_index(inventory_index, amount_to_remove)
 {
-	var amount_in_inventory = global.inventory_array[inventory_index][1]
+	var amount_in_inventory = store.game.inventory_array[inventory_index][1]
 	
 	if amount_in_inventory == 1 || amount_in_inventory == amount_to_remove
 	{
 		if instance_exists(obj_dialog_inventory) { obj_dialog_inventory.deselect_item() }
-		array_delete(global.inventory_array, inventory_index, 1)
+		array_delete(store.game.inventory_array, inventory_index, 1)
 	}
 	else
 	{
-		global.inventory_array[inventory_index][1] -= 1
+		store.game.inventory_array[inventory_index][1] -= 1
 	}
 }
 
@@ -30,7 +30,7 @@ function inventory_add(item_details, amount = 1)
 {
 	var item_id_to_add = item_details.iid
 	
-	var length = array_length(global.inventory_array)
+	var length = array_length(store.game.inventory_array)
 	if length == 0 
 	{
 		push_item_to_array(item_details, amount)
@@ -38,7 +38,7 @@ function inventory_add(item_details, amount = 1)
 		return true
 	}
 	
-	var is_inventory_full = length == global.inventory_size
+	var is_inventory_full = length == store.game.inventory_size
 	var item_is_stackable = item_details.stack_size > 1
 	
 	
@@ -52,7 +52,7 @@ function inventory_add(item_details, amount = 1)
 	// check if item can be put on an existing stack
 	for (var i = 0; i < length; i++) 
 	{
-		var item = global.inventory_array[i]
+		var item = store.game.inventory_array[i]
 		var inventory_item_id = item[0]
 		var inventory_item_amount = item[1]
 		
@@ -65,7 +65,7 @@ function inventory_add(item_details, amount = 1)
 				// TODO - adding multiple of the same item - no logic yet
 				
 				// add item to existing stack
-				array_set(global.inventory_array, i, [item_id_to_add, inventory_item_amount + amount])
+				array_set(store.game.inventory_array, i, [item_id_to_add, inventory_item_amount + amount])
 				log_player_message(get_item_log_message(item_details.name, amount))
 				inventory_on_add_success()
 				return true
@@ -91,7 +91,7 @@ function inventory_on_add_failure() { log_player_message("Inventory full!") }
 
 function push_item_to_array(item_details, amount = 1)
 {
-	array_push(global.inventory_array, [item_details.iid, amount])
+	array_push(store.game.inventory_array, [item_details.iid, amount])
 	log_player_message(get_item_log_message(item_details.name, amount))
 }
 
@@ -118,7 +118,7 @@ function update_inventory_if_open()
 
 function create_inventory_items() 
 {
-	var num_of_items = array_length(global.inventory_array)
+	var num_of_items = array_length(store.game.inventory_array)
 	if num_of_items == 0 { exit }
 	
 	var item_x = slot_x_start
@@ -135,7 +135,7 @@ function create_inventory_items()
 			item_y += slot_gap
 		}
 		
-		var inv_item = global.inventory_array[i]
+		var inv_item = store.game.inventory_array[i]
 		var inventory_item_id = inv_item[0]
 		var inventory_item_amount = inv_item[1]
 		

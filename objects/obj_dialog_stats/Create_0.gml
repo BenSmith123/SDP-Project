@@ -1,7 +1,7 @@
 
 event_inherited()
 
-title = $"{global.name}'s stats"
+title = $"{store.meta.name}'s stats"
 
 var button_left_x = dialog_center_x + 90
 var button_right_x = dialog_center_x + 282

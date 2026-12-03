@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"apply_save_data",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"apply_save_data",
+  "parent":{
+    "name":"File",
+    "path":"folders/Scripts/File.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

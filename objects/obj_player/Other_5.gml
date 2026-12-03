@@ -1,2 +1,2 @@
 
-global.hp_last = hp
+store.game.hp_last = hp

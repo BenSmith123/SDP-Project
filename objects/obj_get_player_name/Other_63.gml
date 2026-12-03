@@ -18,7 +18,7 @@ if ds_map_find_value(async_load, "status")
 			exit
 		}
 			
-	    global.name = input_str
+	    store.meta.name = input_str
 		instance_destroy()
 	}
 }

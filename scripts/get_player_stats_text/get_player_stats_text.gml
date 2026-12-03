@@ -1,14 +1,14 @@
 function get_player_stats_text()
 {
 	return @"
-		Damage: "+string(round((global.attack/2) + global.accuracy)) +" ~ "+string(global.attack) +@"
+		Damage: "+string(round((store.game.attack/2) + store.game.accuracy)) +" ~ "+string(store.game.attack) +@"
 		
-		Attack: "+string(global.attack) +@"
-		Accuracy: "+string(global.accuracy) +@"
-		Defence: "+string(global.defence) +@"
+		Attack: "+string(store.game.attack) +@"
+		Accuracy: "+string(store.game.accuracy) +@"
+		Defence: "+string(store.game.defence) +@"
 		
-		Health: "+string(global.max_hp) +@"
+		Health: "+string(store.game.max_hp) +@"
 		
-		Heal amount: "+string(global.heal_amount) +@"
-		Heal time (sec): "+string(global.heal_time)
+		Heal amount: "+string(store.game.heal_amount) +@"
+		Heal time (sec): "+string(store.game.heal_time)
 }

@@ -30,7 +30,7 @@ item_start_y = scrollable_y
 
 create_player_inventory_items = function()
 {
-	var num_of_items = array_length(global.inventory_array)
+	var num_of_items = array_length(store.game.inventory_array)
 	if num_of_items == 0 { exit }
 	
 	// create scrolling controller
@@ -41,7 +41,7 @@ create_player_inventory_items = function()
 		
 	for (var i = 0; i < num_of_items; i++) 
 	{	
-		var inv_item = global.inventory_array[i]
+		var inv_item = store.game.inventory_array[i]
 		var inventory_item_id = inv_item[0]
 		var inventory_item_amount = inv_item[1]
 		

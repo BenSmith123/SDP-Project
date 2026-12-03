@@ -15,7 +15,7 @@ on_press_accepted = function()
 	
 	if attached_listing_obj.sellable_type == SellableType.Action
 	{
-		global.coins -= cost
+		store.game.coins -= cost
 		with (attached_listing_obj) { on_purchase() }
 		exit
 	}
@@ -25,7 +25,7 @@ on_press_accepted = function()
 	var item_purchased = inventory_add(item)
 	
 	if !item_purchased { exit } // exit if inventory full etc.
-	global.coins -= cost
+	store.game.coins -= cost
 		
 	update_inventory_if_open()
 }

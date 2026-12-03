@@ -3,9 +3,9 @@ scr_text_1()
 
 draw_set_halign(fa_center)
 
-	//Level "+string(global.level) +@"
-	//Experience: "+string(global.experience) +string("/")+string(global.max_exp) +@"
-	//HP: " +string(global.max_hp) +@"
+	//Level "+string(store.game.level) +@"
+	//Experience: "+string(store.game.experience) +string("/")+string(store.game.max_exp) +@"
+	//HP: " +string(store.game.max_hp) +@"
 	
 var text = get_player_stats_text()
 

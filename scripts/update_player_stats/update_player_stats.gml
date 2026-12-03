@@ -5,18 +5,18 @@ function update_player_stats()
 	
 	with (obj_player)
 	{
-		max_hp = global.max_hp
+		max_hp = store.game.max_hp
 
-		attack = global.attack * (1 + global.equip_damage_multiplier)
-		defence = global.defence
+		attack = store.game.attack * (1 + store.game.equip_damage_multiplier)
+		defence = store.game.defence
 
-		accuracy = global.accuracy
+		accuracy = store.game.accuracy
 
-		jump = global.jump
-		walk_speed = global.walk_speed // horizontal movement speed of the character (pixels per sec)
+		jump = store.game.jump
+		walk_speed = store.game.walk_speed // horizontal movement speed of the character (pixels per sec)
 
-		heal_time = global.heal_time // seconds
-		heal_amount = global.heal_amount
+		heal_time = store.game.heal_time // seconds
+		heal_amount = store.game.heal_amount
 	}
 
 }
