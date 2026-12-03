@@ -1,17 +1,21 @@
 
-if not instance_exists(target) { instance_destroy(); exit } // yes, the exit is needed, avoids crash
-
-y2 -= 0.3
-image_alpha -= 0.04
-
-if image_alpha <= 0
+if (!instance_exists(target))
 {
-    instance_destroy()
+	instance_destroy()
+	exit // the draw below would deref the dead target
 }
 
-scr_text_4()
+rise -= 0.3
+image_alpha -= 0.04
 
-var yy = target.bbox_top-32 + y2 // above the player/mob head but moving up
+if (image_alpha <= 0)
+{
+	instance_destroy()
+	exit
+}
 
-draw_text_color(target.x,yy,"Heal "+string(heal_amount),col1,col2,col3,col4,image_alpha)
+var alpha = min(image_alpha, 1)
 
+font_style_center_normal(font_body_small)
+draw_set_alpha(alpha)
+draw_text_outline_colour(target.x, target.bbox_top - 24 + rise, $"+{heal_amount}", colour_top, colour_bottom, c_black, 1, alpha)

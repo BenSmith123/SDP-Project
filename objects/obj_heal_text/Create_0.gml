@@ -1,17 +1,12 @@
 
-target = 0 // set by object that created this
-y2 = 0 // 
+depth = Depth.DamageText
 
-image_alpha = 2
-
+// set by create_heal_text
+target = noone
 heal_amount = 0
 
-// top left
-col1 = #2bfc5f
-col2 = #2bfc5f
-col3 = #04b327
-col4 = #04b327
-//bottom right
+rise = 0
+image_alpha = 2 // holds solid for a bit, then fades
 
-
-
+colour_top = #2bfc5f
+colour_bottom = #04b327

@@ -13,16 +13,9 @@ function deal_damage_to_player(player)
 	
 	var damage = calculate_damage(attack, accuracy, player.defence)
     
-	var text = instance_create(player.x,player.y-30,obj_damage_text)
+	create_damage_text(player, damage, false, "hurt")
 
-	if damage <= 0
-	{
-		text.sprite_index = spr_damage_0_blue
-		return false
-	}
-
-	text.get_digits(damage) // set damage sprites
-	text.sprite_index = spr_damage_text_hit_by_mob
+	if (damage <= 0) { return false }
 	
 	player.hp -= damage  // DO DAMAGE
 	player.alarm[3] = player.heal_time * room_speed // start counting down to heal time
