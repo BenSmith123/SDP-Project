@@ -5,15 +5,9 @@ function deal_damage_to_mob(mob, damage)
 {
 	mob.has_been_attacked = true
 	
-	var text = instance_create(mob.x,mob.y-30,obj_damage_text)
-	
-	if (damage <= 0)
-	{
-		text.sprite_index = spr_damage_0_grey
-		exit
-	}
-	
-	text.get_digits(damage) // set damage sprites
+	create_damage_text(mob, damage)
+
+	if (damage <= 0) { exit }
 	
 	mob.hp -= damage  // DO DAMAGE
 	mob.show_hp = true // show the enemy hp and healthbar

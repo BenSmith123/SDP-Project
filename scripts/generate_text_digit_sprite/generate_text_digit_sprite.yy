@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"generate_text_digit_sprite",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"generate_text_digit_sprite",
+  "parent":{
+    "name":"Helpers",
+    "path":"folders/Scripts/General/Helpers.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"create_damage_text",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"create_damage_text",
+  "parent":{
+    "name":"Helpers",
+    "path":"folders/Scripts/General/Helpers.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
