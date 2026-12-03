@@ -2,49 +2,43 @@ function get_game_controls_text()
 {
 	return @"
 	------------------ CONTROLS ------------------
-	
-	P = pause
-	Escape = close game
-	
-	F1 = show all controls
-	F2 = toggle full camera
-	
-	F9 = full screen (max resolution)
-	F10 = previous map
-	F11 = next map
-	F12 = reboot game (keep saved game)
 
-	--- PLAYER ---
 	Movement = WASD or arrow keys
 	Attack = Spacebar
-	
-	I = Open inventory
+	E = talk to NPC
+	I = open inventory
+	P = pause
+
+	F1 = show all controls
+	F9 = full screen
+	Escape = close dialog
 	"
 }
 
 function get_game_debug_controls_text()
 {
 	return @"
-	
-	--- DEBUG ---
-	(GM only)
 
-	1 = toggle debug mode
-	2 = teleport player to mouse
-	3 = level up
+	--- DEBUG (dev builds) ---
 
-	4 = spawn mob
-	5 = previous map
-	6 = next map
-	7 = show ai main variables
-	8 = show ai detect distance
-	9 = show ai XYmeeting
-	
+	1 = toggle debug overlay
+	2 = teleport player to cursor
+	3 = give exp (to next level)
+	4 = spawn mob at cursor
+	5 = give 1000 coins
+	6 = kill all mobs
+	7 = mob overlay: main variables
+	8 = mob overlay: detect distance
+	0 = hard reset (delete save)
+
+	R = reload map
 	M = toggle mobile/desktop
-	0 = hard reset (delete saved progress)
-	"
-	
-}
+	T = slow-mo
 
-	
-	//4 = hp & damage boost
+	F2 = full room view
+	F10 = previous map
+	F11 = next map
+	F12 = reboot game (keep save)
+	Escape = save and quit
+	"
+}

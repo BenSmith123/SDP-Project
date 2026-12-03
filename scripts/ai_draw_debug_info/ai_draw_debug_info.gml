@@ -1,63 +1,29 @@
-function ai_draw_debug_info() 
+/// @description per-mob debug draw (world space) - called from ai_parent Draw.
+///   show_main_variables / show_detect_distance are per-instance (ai_parent Create), toggled by keys 7 / 8
+function ai_draw_debug_info()
 {
-	if is_show_debug = false { exit }
-	
-	if keyboard_check_pressed(ord("7")) {show_main_variables = !show_main_variables}
-	if keyboard_check_pressed(ord("8")) {show_detect_distance = !show_detect_distance}
-	if keyboard_check_pressed(ord("9")) {show_debug_3 = !show_debug_3}
-	
-	// debug collision mask
+	if !is_show_debug { exit }
+
+	// collision mask
 	draw_set_alpha(0.4)
-	draw_rectangle_color(bbox_left,bbox_top,bbox_right,bbox_bottom,c_green,c_green,c_green,c_green,false);
+	draw_rectangle_colour(bbox_left, bbox_top, bbox_right, bbox_bottom, c_green, c_green, c_green, c_green, false)
 	draw_set_alpha(1)
-	
-	
-	// draw default variables
-	scr_text_1()
-	
-	draw_text(x,y+100,(
-	string_hash_to_newline(
-		"state: " +string(state) +
-		"#stay: " +string(stay) +
-		"#stunned: " +string(stunned) +
-		"#sprite: " + sprite_get_name(sprite_index)
-	)))
-	
-    // optional debugging vars
+
+	font_style_debug_center()
+	draw_text(x, y + 100, $"state: {state}\nstay: {stay}\nstunned: {stunned}\nsprite: {sprite_get_name(sprite_index)}")
+
 	if show_main_variables
-	{	
-	    draw_text(x,y-100,(
-		string_hash_to_newline(
-			"attack: " +string(attack) + 
-			"#defence: " +string(defence) +
-			"#speed x: " +string(speed_in_direction) +
-			"#hp: " +string(hp)
-		)))
+	{
+		draw_text(x, y - 100, $"attack: {attack}\ndefence: {defence}\nspeed x: {speed_in_direction}\nhp: {hp}")
 	}
-    
+
 	if show_detect_distance
 	{
-		draw_text(x,y-120,"detect distance")
-	    draw_text(x-detect_distance-sprite_width,y,"|")
-	    draw_text(x+detect_distance+sprite_width,y,"|")
-	    draw_text(x,y-detect_distance,"--")
-	    draw_text(x,y+detect_distance,"--")
-		
-		draw_text(x,y-75,(
-			string_hash_to_newline(
-				"x: " +string(x) + 
-				" y:" +string(y)
-			))
-		)
-		
-		show_debug_3 = false
+		draw_text(x, y - 120, "detect distance")
+		draw_text(x - detect_distance - sprite_width, y, "|")
+		draw_text(x + detect_distance + sprite_width, y, "|")
+		draw_text(x, y - detect_distance, "--")
+		draw_text(x, y + detect_distance, "--")
+		draw_text(x, y - 75, $"x: {round(x)} y: {round(y)}")
 	}
-    
-	if show_debug_3
-	{
-		// debug here
-
-		show_detect_distance = false
-	}
-
 }

@@ -1,10 +1,7 @@
-
-scr_text_1()
-draw_set_halign(fa_left)
-draw_set_valign(fa_top)
-draw_text(x,y, get_game_controls_text())
+font_style_debug()
+draw_text(x, y, get_game_controls_text())
 
 if is_developer_mode
 {
-	draw_text(x+400,y, get_game_debug_controls_text())
+	draw_text(x + 400, y, get_game_debug_controls_text())
 }
