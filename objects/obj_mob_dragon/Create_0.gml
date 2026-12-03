@@ -15,7 +15,7 @@ heal_time = 0
 heal_amount = 0
 
 aggressive = true
-can_be_knockedback = false
+knockback_resist = 0.85 // heavy - a hit nudges it, nothing more
 can_be_stunned = false
 
 

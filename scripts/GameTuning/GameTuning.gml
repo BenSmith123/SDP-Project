@@ -82,10 +82,11 @@ function load_game_tuning()
 			projectile_spawn_offset: 20,
 			ground_slam_knockback: 20,     // player vel_x from the dragon's slam
 
-			// being hit (deal_damage_to_mob)
-			hit_knockback_x: 3,  // shove away from the attacker
-			hit_knockback_y: -2,
-			hit_stun_time: 45    // steps
+			// being hit (deal_damage_to_mob) - the impulse per weapon lives in tuning.combat.knockback;
+			// these are the fallback for an untyped hit and the stun every hit applies
+			hit_knockback_x: 5,  // shove away from the attacker (px/step, decays - see combat.knockback_decay_*)
+			hit_knockback_y: -3, // small pop off the floor so the shove carries instead of grinding
+			hit_stun_time: 20    // steps a hit mob has no AI (scaled by 1 - knockback_resist)
 		},
 		spawner: {
 			skip_spawn_chance: 3 // random_chance(n) - a spawn tick is skipped
@@ -122,6 +123,33 @@ function load_game_tuning()
 		inventory: {
 			starting_size: 21,
 			max_size: 42 // the game shop sells slots up to here
+		},
+		combat: {
+			// knockback impulse (px/step) per weapon type, x the player's knockback_mult,
+			// x (1 - mob.knockback_resist). Untyped hits use mob.hit_knockback_x
+			knockback: { sword: 10, bow: 5, thrown: 3.5 },
+			crit_knockback_mult: 1.5,   // a crit shoves harder
+			kill_knockback_mult: 1.6,   // the killing blow flings the body harder
+			knockback_decay_ground: 0.88, // kb velocity kept per step while on the floor
+			knockback_decay_air: 0.97,    // ...and while airborne (carries further off a ledge)
+			knockback_stop: 0.3,        // below this px/step the knockback is over
+			launch_vspeed: -10,         // upward hit (player airborne / projectile flying up) pops the mob
+			juggle_vspeed: -6,          // a hit on an airborne mob resets it to this so juggles hold
+			stun_steps: 20,             // AI off after a hit (mob.hit_stun_time wins when set - same number)
+			hit_stop_steps: 3,          // steps the mob + player freeze on a landed melee hit
+			hit_stop_kill_steps: 5,     // a killing blow holds longer
+			flash_steps: 6,             // white hit-flash on the mob
+			wall_bounce_loss: 0.4,      // knockback kept after bouncing off a solid wall = 1 - this
+			fall_death_margin: 200,     // px below the room bottom a mob dies (drops land at its last ground spot)
+			land_dust_min_vspeed: 6,    // landing faster than this puffs dust
+			large_mob_hp: 500,          // maxhp at or above this = large (kill shake)
+			shake_kill_large: 0.25,
+			shake_crit: 0.08,
+			shake_launch: 0.08,
+			// hit fx particle counts (phones later - keep modest)
+			spark_count: 6,
+			spark_count_big: 12,        // crit / kill
+			death_poof_count: 5
 		}
 	}
 }

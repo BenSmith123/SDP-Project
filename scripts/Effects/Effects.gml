@@ -1,52 +1,56 @@
+// particle spawn helpers - types in scripts/Particles (global.pfx), system global.fx
 
-///@description - returns the spark effect depending on the sprite_index
-function create_projectile_destroy_effect()
+/// @desc burst of `count` particles of one type at a point
+function fx_burst(px, py, part_type, count = 1)
 {
-	switch (sprite_index) {
-	    case spr_projectile_basic_shuriken:
-		case spr_projectile_arrow_0:
-		case spr_projectile_laser:
-		case spr_projectile_rocket:
-			return effect_create_spark_red()
-			
-		case spr_bullet_2:
-			return effect_create_spark_blue()
-
-	    default:
-			return effect_create_spark_blue()
-	}
+	part_particles_create(global.fx, px, py, part_type, count)
 }
 
-function get_projectile_collision_x() { return hspeed < 0 ? bbox_left : bbox_right }
-function get_melee_collision_x() { return image_xscale < 0 ? bbox_left : bbox_right }
-
-function effect_create_spark_red_melee()
+/// @desc impact fx for a hit on a mob: flash at the contact point + sparks thrown away from
+///       the attacker. big = crit / kill / launch (more sparks and a ring)
+/// @param dir_x {Real} +1 the hit travels right, -1 left (sign(mob.x - attacker.x))
+function fx_hit(hx, hy, dir_x, big = false)
 {
-	var xx = get_melee_collision_x()
-	part_particles_create(global.fx,xx,y,global.fx_flare_2,1)
-	var fx = instance_create(xx,y,obj_fx_spark_red)
-	fx.image_index = irandom(fx.image_number)
+	var tune = global.tuning.combat
+	var spark = global.pfx.hit_spark
+	var centre = dir_x < 0 ? 180 : 0
+	// aimed per burst - the type is shared, so set the cone right before emitting
+	part_type_direction(spark, centre - 60, centre + 60, 0, 0)
+
+	fx_burst(hx, hy, global.pfx.hit_flash, 1)
+	fx_burst(hx, hy, spark, big ? tune.spark_count_big : tune.spark_count)
+	if (big) { fx_burst(hx, hy, global.pfx.hit_ring, 1) }
 }
 
-function effect_create_spark_red()
+/// @desc grey puff where a mob died (body centre - mob origins are at the feet)
+function fx_death_poof(mob)
 {
-	part_particles_create(global.fx,x,y,global.fx_flare_2,1)
-	effect_create_basic(obj_fx_spark_red)
+	var cy = (mob.bbox_top + mob.bbox_bottom) / 2
+	fx_burst(mob.x, cy, global.pfx.death_poof, global.tuning.combat.death_poof_count)
 }
 
+function fx_land_dust(px, py)
+{
+	fx_burst(px, py, global.pfx.land_dust, 4)
+}
+
+/// @desc blue spark burst at the caller - mob projectiles dying, the ground slam landing
+///       on the player, and obj_dialog_button_generic's pressed_function (keep the name)
 function effect_create_spark_blue()
 {
-	part_particles_create(global.fx,x,y,global.fx_flare,1)
-	effect_create_basic(obj_fx_spark_blue)
+	fx_burst(x, y, global.pfx.hit_spark_blue, 8)
 }
 
-// EXTEND THIS AS NEEDED
-function effect_create_basic(obj_effect) 
+/// @desc spark burst when a projectile dies (parent_projectile_* Destroy) - the player's
+///       are warm, the mobs' blue, matching their hit sparks
+function create_projectile_destroy_effect()
 {
-	var xx = get_projectile_collision_x()
-	
-	var fx = instance_create(xx,y,obj_effect)
-	fx.image_index = irandom(fx.image_number) // pick any sub image
-	fx.image_angle = image_angle
+	if (object_is_ancestor(object_index, parent_projectile_player))
+	{
+		var spark = global.pfx.hit_spark
+		part_type_direction(spark, 0, 360, 0, 0)
+		fx_burst(x, y, spark, 5)
+		exit
+	}
+	effect_create_spark_blue()
 }
-

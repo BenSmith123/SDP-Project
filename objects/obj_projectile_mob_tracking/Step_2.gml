@@ -1,5 +1,5 @@
 
-part_particles_create(global.fx,xprevious,yprevious,global.fx_smoke,1)
+part_particles_create(global.fx,xprevious,yprevious,global.pfx.smoke,1)
 
 var target_obj = obj_player
 

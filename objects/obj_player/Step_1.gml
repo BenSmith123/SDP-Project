@@ -1,6 +1,8 @@
 
 if is_on_ladder { exit }
 
+if (player_hit_stop() > 0) { exit } // frozen: no gravity or friction either
+
 // check if there is a collision 1 pixel below the character
 grounded = check_collision(0, 1) || place_meeting(x+vel_x, y+vel_y, obj_block_slope_parent)
 

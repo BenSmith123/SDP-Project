@@ -3,6 +3,13 @@ move_direction = ""
 
 player_camera()
 
+// hit-stop: a landed melee hit freezes the player for a few steps (deal_damage_to_mob)
+if (player_hit_stop() > 0)
+{
+	hit_stop -= 1
+	exit
+}
+
 player_controls()
 
 if hp <= 0

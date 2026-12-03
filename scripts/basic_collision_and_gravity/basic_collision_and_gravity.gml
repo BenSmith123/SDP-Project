@@ -1,6 +1,7 @@
 function basic_collision_and_gravity()
 {
-	if (speed == 0) { exit }
+	// resting on the floor: nothing to do (a body left mid-air still needs gravity to start)
+	if (speed == 0 && !place_empty(x, y + 1, obj_block)) { exit }
 	
 	x = round(x)
 	y = round(y)

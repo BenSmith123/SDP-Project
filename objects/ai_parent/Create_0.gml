@@ -41,6 +41,18 @@ soft_kill = false // when ai is not killed by the player, don't reward
 speed_in_direction = 0 // hspeed or negative hspeed (depending on direction)
 stunned = false // temporarily stop moving when hit
 
+// combat feel (deal_damage_to_mob / scr_ai_movement / ai_parent Step + Draw)
+kb_hspeed = 0 // knockback velocity, decays - rides on top of ai_hspeed
+ai_hspeed = 0 // the AI's own horizontal intent (walk / jump momentum)
+hit_stop = 0 // steps frozen after a hit (mob_hit_stop_start)
+hit_stop_hspeed = 0
+hit_stop_vspeed = 0
+hit_stop_image_speed = 0
+flash = 0 // steps of white hit-flash left
+last_ground_x = x // a mob knocked off the map drops its loot where it last stood
+last_ground_y = y
+fell_off_map = false
+
 // idle random
 alarm[1] = irandom_range_frames(tune.idle_first_min, tune.idle_first_max)
 
@@ -71,8 +83,8 @@ heal_time = 0 // seconds
 heal_amount = 0
 
 aggressive = false // move/attack an enemy when unprovoked
-can_be_knockedback = true
-can_be_stunned = true
+knockback_resist = 0 // 0..1 share of a hit's knockback ignored (1 = immovable). Dragons high
+can_be_stunned = true // false: hits never pause the AI (the knockback still shoves)
 
 // skill
 attack_ability = function() {} // empty function to default mob attacks
