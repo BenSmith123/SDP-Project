@@ -173,6 +173,11 @@ in section 9.
   only the small mobs (drone, drone commander, mob_4, training bots).
 - 2 Dec 2026 - **HUD = HP, EXP, coins, level, map name, plus an unspent
   stat-points badge on the stats button.** Nothing else.
+- 3 Dec 2026 - **Old HUD kept for now; W3a HUD rebuild cancelled** after
+  the mock review (mocks A/B are in the session scratchpad,
+  `w3a-hud-mock-A/B.png`, generator `w3a-mock.py`; layout table in the W3a
+  report). `obj_player` keeps creating the HUD buttons; the stat-points pip
+  is deferred; unspent points show on the stat screen.
 
 
 ## 3. Work breakdown - phase 1 (the feel gate)
@@ -253,7 +258,7 @@ exp). Done when: a forced error writes the file and the game shows it in
 dev builds.
 
 ### Wave 3 - parallel (needs wave 2 merged)
-**W3a HUD rebuild.** Owns `obj_hud`, `obj_coin_display`,
+**W3a HUD rebuild - CANCELLED 3 Dec 2026 (old HUD stays).** Owned `obj_hud`, `obj_coin_display`,
 `obj_player_stats_text`, `obj_pause_*`, `build_layout` HUD table in
 `GLOBALS`, `draw_player_hud`. Draw-GUI, Deployables fonts, outline, health
 bar, EXP bar, coins, level, map name, and an unspent stat-points badge on
