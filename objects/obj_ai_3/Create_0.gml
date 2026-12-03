@@ -29,11 +29,13 @@ drop_distance = 150 // how far below a player is before dropping down
 detect_distance = 360 // how far can an ai spot a player
 health_run_percent = 20 // percent that health has to be before running away
 
-sprite_stand = spr_player_stand
-sprite_walk = spr_player_walk
-sprite_jump = spr_player_jump
-sprite_dead = spr_player_dead
-sprite_attack = spr_player_shoot
+// a random player skin so the "players" vary
+var skin = irandom(array_length(global.skins) - 1)
+sprite_stand = skin_sprite("stand", skin)
+sprite_walk = skin_sprite("walk", skin)
+sprite_jump = skin_sprite("jump", skin)
+sprite_dead = skin_sprite("dead", skin)
+sprite_attack = skin_sprite("shoot", skin)
 sprite_projectile = spr_bullet_2
 
 image_speed = 0.1

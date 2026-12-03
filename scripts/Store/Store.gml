@@ -46,7 +46,8 @@ function initialise_store()
 
 		// survives reset_game
 		meta: {
-			name: choose("Ben", "_mo_", "zlazz0", "J3tt.0", "Vilz", "Chocolate", "N00B", "tInA")
+			name: choose("Ben", "_mo_", "zlazz0", "J3tt.0", "Vilz", "Chocolate", "N00B", "tInA"),
+			skin: irandom(array_length(global.skins) - 1) // index into global.skins (scripts/Skins) - random on a new game
 		},
 
 		// user-facing settings - survive reset_game

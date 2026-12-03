@@ -25,6 +25,7 @@ function initialise_globals()
 	global.save_file_name = "save_" + save_file_id
 	global.skip_save = false // reset_game sets it so the restart doesn't write the state being wiped
 
+	initialise_skins() // before the store - a fresh store picks a random skin
 	initialise_store()
 	load_game()
 

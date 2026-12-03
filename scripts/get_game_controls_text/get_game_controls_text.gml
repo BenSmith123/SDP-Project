@@ -34,6 +34,7 @@ function get_game_debug_controls_text()
 	R = reload map
 	M = toggle mobile/desktop
 	T = slow-mo
+	K = next skin
 
 	F2 = full room view
 	F10 = previous map
