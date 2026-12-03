@@ -417,6 +417,26 @@ Done 2 Dec 2026:
    window title (`SDP Game`) only; `run-windows.ps1` builds the `Default`
    config until W1 adds `Developer`; the IDE must stay CLOSED while agents
    work (it clobbered the .yyp once during W0).
+4. W1 merged into `rework` (577faa7). Macros: `screen_w/h`, `view_w/h`,
+   `is_developer_mode`, `is_local`, `is_show_debug` (runtime toggle, off at
+   boot even in Developer). `global.tuning` groups: player, physics, mob,
+   spawner, camera, level (tiers), death, inventory. `Depth` enum replaces
+   `ObjectDepth` with identical values. `global.device_type` + `is_mobile()`
+   / `is_desktop()`. `console_log` and `Constants` deleted (`print`,
+   `Enums`). `Developer` build config exists; `run-windows.ps1` builds it.
+   `global.is_game_master` is now `is_developer_mode`.
+5. W2a-e launched 3 Dec 2026 in parallel. Ownership refinements vs section
+   3: `ai_parent/Draw_0.gml` (nametag + health bar) belongs to W2c,
+   `ai_parent/Create_0.gml` + every small `obj_mob_*` to W2d; `obj_controller`
+   and `Globals.gml` to W2a only (W2b keeps `initialise_game_display()` /
+   `initialise_views()` as entry points); `global.debug` struct in
+   env_config.gml to W2e; `obj_hud`, dialogs and `parent_mob_spawner` text
+   stay un-outlined until W3a / phase 2. Debug overlays are exempt from the
+   outline rule. Each agent rebases on `rework` before its `--no-ff` merge
+   and keeps both sides of `.yyp` / `.resource_order` conflicts.
+6. Known debt for W4: mixed CRLF/LF line endings across .gml (no effective
+   `.gitattributes` rule) - add `* text=auto eol=lf` and one normalisation
+   commit AFTER all W3 merges, never mid-wave.
 
 
 ## 9. Open questions
