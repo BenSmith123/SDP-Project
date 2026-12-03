@@ -11,7 +11,7 @@ on_press_accepted = function()
 {
 	inventory_remove_by_index(attached_listing_obj.inventory_index, 1)
 	attached_listing_obj.amount -= 1
-	global.coins += attached_listing_obj.item_details.sell_value
+	store.game.coins += attached_listing_obj.item_details.sell_value
 		
 	if attached_listing_obj.amount == 0
 	{

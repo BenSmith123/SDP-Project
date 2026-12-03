@@ -17,16 +17,16 @@ if animated_death
 // if not killed by player (no reward)
 if soft_kill == true { exit }
 
-global.mob_kills += 1
-global.mob_kills_current += 1
-global.experience += experience
-global.total_experience += experience
+store.game.statistics.mob_kills += 1
+store.game.statistics.mob_kills_current += 1
+store.game.experience += experience
+store.game.statistics.total_experience += experience
 	
 log_player_message($"+{experience} experience")
 	
 mob_drop()
  
-if global.experience >= global.max_exp
+if store.game.experience >= store.game.max_exp
 {
 	level_up()
 }

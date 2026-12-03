@@ -13,11 +13,11 @@ function player_set_start_position()
 
 	// use last known player position if continuing saved game
 	if global.session_first_spawn 
-	&& global.current_player_x != -1
-	&& asset_get_index(global.current_map_name) == room 
+	&& store.game.current_player_x != -1
+	&& asset_get_index(store.game.current_map_name) == room 
 	{
-		x = global.current_player_x
-		y = global.current_player_y
+		x = store.game.current_player_x
+		y = store.game.current_player_y
 		global.session_first_spawn = false
 		exit
 	}

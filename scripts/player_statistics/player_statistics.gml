@@ -6,16 +6,16 @@ function get_player_statistics_data()
 {
 	return 
 	[
-		{ label: "Mobs killed", value: global.mob_kills },
-		{ label: "Mobs killed (since last death)", value: global.mob_kills_current },
-		{ label: "Deaths", value: global.player_deaths },
-		{ label: "Total coins collected", value: $"${global.coins_collected}" },
+		{ label: "Mobs killed", value: store.game.statistics.mob_kills },
+		{ label: "Mobs killed (since last death)", value: store.game.statistics.mob_kills_current },
+		{ label: "Deaths", value: store.game.statistics.player_deaths },
+		{ label: "Total coins collected", value: $"${store.game.statistics.coins_collected}" },
 		//{ label: "Coins spent", value: to_do },
-		{ label: "Coins lost (from death)", value: $"${global.coins_lost}" },
-		{ label: "Total EXP", value: global.total_experience },
-		{ label: "EXP lost (from death)", value: global.experience_lost },
-		{ label: "Items picked up", value: global.total_items_picked_up },
-		{ label: "Legendary items found", value: global.legendary_items_found },
+		{ label: "Coins lost (from death)", value: $"${store.game.statistics.coins_lost}" },
+		{ label: "Total EXP", value: store.game.statistics.total_experience },
+		{ label: "EXP lost (from death)", value: store.game.statistics.experience_lost },
+		{ label: "Items picked up", value: store.game.statistics.total_items_picked_up },
+		{ label: "Legendary items found", value: store.game.statistics.legendary_items_found },
 	]
 }
 
@@ -47,8 +47,8 @@ function draw_player_statistics_data(x_left, x_right, yy)
 function get_player_statistics_string()
 {
 	var player_statistics_string = string_join("#", 
-	$"Mob kills: {global.mob_kills}", 
-	$"Times died: {global.mob_kills_current}")
+	$"Mob kills: {store.game.statistics.mob_kills}", 
+	$"Times died: {store.game.statistics.mob_kills_current}")
 	
 	return player_statistics_string
 }

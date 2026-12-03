@@ -1,7 +1,7 @@
 function equip_item()
 {
 	// equips cannot be stacked - prevent equipping item if currently equipped can't go in inventory
-	if array_length(global.inventory_array) == global.inventory_size_max
+	if array_length(store.game.inventory_array) == global.inventory_size_max
 	{
 		log_player_message("Unable to equip item - inventory full")
 		exit
@@ -12,22 +12,22 @@ function equip_item()
 			
 	// put currently equipped item back in inventory
 	var item_to_put_back = is_primary_slot 
-		? global.equip_item_id_primary 
-		: global.equip_item_id_secondary
+		? store.game.equip_item_id_primary 
+		: store.game.equip_item_id_secondary
 				
 	if is_primary_slot
 	{ 
-		global.equip_item_id_primary = selected_item_details.iid
+		store.game.equip_item_id_primary = selected_item_details.iid
 		obj_inventory_equipped_primary.item_details = selected_item_details
 	}
 	else
 	{ 
-		global.equip_item_id_secondary = selected_item_details.iid 
+		store.game.equip_item_id_secondary = selected_item_details.iid 
 		obj_inventory_equipped_secondary.item_details = selected_item_details
 	}
 			
 	// TODO - handle multiple damage multipliers from all equips rather than just overwrite it each time
-	global.equip_damage_multiplier = selected_item_details.damage_multiplier
+	store.game.equip_damage_multiplier = selected_item_details.damage_multiplier
 	
 	if instance_exists(obj_player) { obj_player.set_weapon_sprites() }
 				

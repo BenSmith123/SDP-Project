@@ -1,4 +1,4 @@
-if global.coins != displayed_coins && add_coins_timer_set == false
+if store.game.coins != displayed_coins && add_coins_timer_set == false
 {
 	alarm[0] = 1
 	add_coins_timer_set = true

@@ -2,15 +2,11 @@
 
 initialise_particle_system()
 
-game_set_speed(60, gamespeed_fps);
+game_set_speed(60, gamespeed_fps)
 
 randomize() // randomize gamemakers seed
 
-initialise_globals()
-
-initialise_stored_globals() // initialise all the saved global variables
-
-load_game() // if no save game then these variables aren't overridden
+initialise_globals() // includes initialise_store + load_game
 
 game_crash_report_to_discord() // check for game crash file & post to discord
 
@@ -21,7 +17,7 @@ exception_unhandled_handler(function(error) { on_game_crash(error) })
 
 
 // go to the map the player was on
-var room_index = asset_get_index(global.current_map_name)
+var room_index = asset_get_index(store.game.current_map_name)
 
 if room_exists(room_index)
 { room_goto(room_index) }

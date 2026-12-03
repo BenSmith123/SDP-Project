@@ -1,11 +1,11 @@
 
-if (global.level < 30) { exit }
+if (store.game.level < 30) { exit }
 
-// global.level = 50
-global.max_hp = 5000
-global.attack = 1200
-global.walk_speed = 6
-global.jump = 14
+// store.game.level = 50
+store.game.max_hp = 5000
+store.game.attack = 1200
+store.game.walk_speed = 6
+store.game.jump = 14
 			
 level_up()
 			

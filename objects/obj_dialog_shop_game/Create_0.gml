@@ -11,8 +11,8 @@ shop_items =
 		title: "Increase inventory slot",
 		description: "",
 		sprite: spr_shop_item_add_inventory_slot,
-		on_purchase: function() { global.inventory_size += 1 },
-		disabled: global.inventory_size >= global.inventory_size_max
+		on_purchase: function() { store.game.inventory_size += 1 },
+		disabled: store.game.inventory_size >= global.inventory_size_max
 	},
 	{
 		type: SellableType.Action,

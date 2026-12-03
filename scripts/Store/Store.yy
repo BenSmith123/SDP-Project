@@ -1,12 +1,12 @@
 {
   "$GMScript":"v1",
-  "%Name":"Memory",
+  "%Name":"Store",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"Memory",
+  "name":"Store",
   "parent":{
-    "name":"File",
-    "path":"folders/Scripts/File.yy",
+    "name":"Scripts",
+    "path":"folders/Scripts.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

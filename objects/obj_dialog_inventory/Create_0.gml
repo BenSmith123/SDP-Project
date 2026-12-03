@@ -41,7 +41,7 @@ create_drop_item_buttons = function(inv_item_index, item_details)
 	deselect_item()
 	selected_item_details = item_details
 	selected_item_inv_index = inv_item_index
-	selected_item_amount = global.inventory_array[selected_item_inv_index][1]
+	selected_item_amount = store.game.inventory_array[selected_item_inv_index][1]
 	
 	// drop item buttons
 	var drop_button_x = dialog_center_x + dialog_width / 4
@@ -71,7 +71,7 @@ create_drop_item_buttons = function(inv_item_index, item_details)
 		update_inventory_if_open()
 		if instance_exists(button_drop_stack) 
 		{
-			var item_amount = global.inventory_array[selected_item_inv_index][1]
+			var item_amount = store.game.inventory_array[selected_item_inv_index][1]
 			button_drop_stack.text = $"Drop stack ({item_amount})"
 		}
 	}

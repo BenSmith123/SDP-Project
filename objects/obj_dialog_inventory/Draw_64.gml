@@ -23,7 +23,7 @@ for (var i = 0; i < num_of_slots; i++)
 		slot_y += slot_gap
 	}
 	
-	var slot_locked = i >= global.inventory_size
+	var slot_locked = i >= store.game.inventory_size
 	draw_sprite(spr_inventory_item_background, slot_locked, slot_x, slot_y)
 }
 
