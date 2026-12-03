@@ -8,12 +8,9 @@ function create_damage_text(obj_hit, damage, is_critical = false, kind = "hit")
 	var max_damage_texts = 40 // W4: global.tuning.limit
 
 	// a number nobody can see costs the same as one they can
-	var cam = view_camera[0]
-	var margin = 40
-	if (obj_hit.x < camera_get_view_x(cam) - margin
-		|| obj_hit.y < camera_get_view_y(cam) - margin
-		|| obj_hit.x > camera_get_view_x(cam) + camera_get_view_width(cam) + margin
-		|| obj_hit.y > camera_get_view_y(cam) + camera_get_view_height(cam) + margin) { exit }
+	var on_screen = false
+	with (obj_hit) { on_screen = is_in_view(40) }
+	if (!on_screen) { exit }
 
 	if (damage <= 0) { kind = "miss" }
 

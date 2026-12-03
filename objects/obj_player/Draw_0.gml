@@ -2,7 +2,7 @@
 x = round(x)
 y = round(y)
 
-draw_nametag(global.name, y + 38)
+draw_nametag(store.meta.name, y + 38)
 
 // item being carried - BEHIND player
 if !is_on_ladder { draw_item_on_back() }
