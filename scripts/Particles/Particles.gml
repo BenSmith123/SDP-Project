@@ -127,7 +127,4 @@ function initialise_particle_system()
 	part_type_blend(tmp, false)
 	part_type_life(tmp, 15, 28)
 
-	// legacy flat names still read by obj_coin / obj_vent (not W3c files) - W4: point them at global.pfx and drop these
-	global.fx_coin_pickup = global.pfx.coin_pickup
-	global.fx_steam_vent = global.pfx.steam_vent
 }

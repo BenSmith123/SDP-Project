@@ -3,7 +3,7 @@
 
 waiting_release = false
 
-obj = obj_player
+obj = instance_find(obj_player, 0) // Step writes move_* through it - never the object index (YYC)
 
 
 

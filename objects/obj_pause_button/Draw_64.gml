@@ -1,8 +1,6 @@
 
 // update x/y values to keep the mask_index in the same place
 // that the GUI is drawn (otherwise tapping won't work)
-//x = __view_get( e__VW.XView, 0 )+screen_w-10
-//y = __view_get( e__VW.YView, 0 )+10
 x = screen_w-10
 y = 10
 

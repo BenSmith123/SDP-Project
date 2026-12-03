@@ -5,7 +5,7 @@
 /// @param kind {String} "hit" (player lands one) or "hurt" (player takes one); 0 damage draws the grey "miss" set
 function create_damage_text(obj_hit, damage, is_critical = false, kind = "hit")
 {
-	var max_damage_texts = 40 // W4: global.tuning.limit
+	var max_damage_texts = global.tuning.combat.max_damage_texts
 
 	// a number nobody can see costs the same as one they can
 	var on_screen = false

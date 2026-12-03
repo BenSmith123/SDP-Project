@@ -1,4 +1,15 @@
-text eol=lf
+# Normalise every text file to LF in the repo and the working tree (the GameMaker IDE
+# writes CRLF on Windows; agents and scripts write LF - see NEXT_GAME_BUILD_PLAN section 7)
+* text=auto eol=lf
 
-# Ignore .yy files for language statistics
-\*.yy linguist-generated=true
+# binaries - never touched
+*.png binary
+*.ttf binary
+*.wav binary
+*.ogg binary
+*.mp3 binary
+*.ico binary
+
+# GameMaker-generated metadata is not hand-written code
+*.yy linguist-generated=true
+*.yyp linguist-generated=true

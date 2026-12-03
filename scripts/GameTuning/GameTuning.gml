@@ -146,6 +146,7 @@ function load_game_tuning()
 			shake_kill_large: 0.25,
 			shake_crit: 0.08,
 			shake_launch: 0.08,
+			max_damage_texts: 40,      // floating numbers alive at once - new ones are skipped past this
 			// hit fx particle counts (phones later - keep modest)
 			spark_count: 6,
 			spark_count_big: 12,        // crit / kill

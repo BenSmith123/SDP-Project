@@ -46,9 +46,6 @@ function player_attack_execute()
 }
 
 
-// steps of hit-stop left on the player (deal_damage_to_mob sets it) - End Step can run before
-// the first Step in a new room, so read it through a fallback until Create owns it (W4)
-function player_hit_stop() { return variable_instance_get(id, "hit_stop") ?? 0 }
 
 /// @desc "sword" / "bow" / "thrown" from the equipped weapon's attack animation - keys tuning.combat.knockback
 function player_weapon_type()

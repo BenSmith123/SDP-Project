@@ -6,14 +6,23 @@
 #
 # Usage (from anywhere):
 #   powershell -ExecutionPolicy Bypass -File _local/run-windows.ps1
-#   ... -LogPath C:\path\to\win-run.log      # default: <GMS2TEMP>\win-run.log
+#   ... -LogPath C:\path\to\win-run.log      # default: <GMS2TEMP>\win-run-sdp.log
+#   ... -ProjectDir D:\...\SDPproject7-w3c   # build a worktree (default: this script's parent)
+#   ... -OutDir SDPproject7_CLI_WIN_w3c      # build output folder name under GMS2TEMP (default
+#                                            # SDPproject7_CLI_WIN) - one per worktree; the runner's
+#                                            # command line names it, which is how you find your PID
+#   ... -CacheDir SDPproject_w3c             # IDE cache folder name under GMS2CACHE (default: the
+#                                            # real SDPproject_<hash> one) - a private copy for
+#                                            # parallel builds, Igor's asset cache in it is not
+#                                            # safe to share between two builds
 #
 # Run it in the BACKGROUND: the command stays alive while the game window is
 # open, and show_debug_message/print output lands in the log.
-param([string]$LogPath = "")
+param([string]$LogPath = "", [string]$ProjectDir = "", [string]$OutDir = "SDPproject7_CLI_WIN", [string]$CacheDir = "")
 
 $ErrorActionPreference = "Stop"
-$ProjectDir  = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
+if (-not $ProjectDir) { $ProjectDir = Join-Path $PSScriptRoot ".." }
+$ProjectDir  = (Resolve-Path $ProjectDir).Path
 $ProjectYyp  = Join-Path $ProjectDir "SDPproject7.yyp"
 
 $GmData    = "C:\ProgramData\GameMakerStudio2-LTS2026"
@@ -28,8 +37,11 @@ if (-not $Runtime) { throw "no GameMaker runtime under $GmData\Cache\runtimes" }
 $Igor = Join-Path $Runtime.FullName "bin\igor\windows\x64\Igor.exe"
 
 # per-project IDE cache (macros.json etc.) - created by running once from the IDE
-$Cache = Get-ChildItem "$GmRoaming\Cache\GMS2CACHE\SDPproject_*" -Directory -ErrorAction SilentlyContinue |
-    Select-Object -First 1
+if ($CacheDir) { $Cache = Get-Item "$GmRoaming\Cache\GMS2CACHE\$CacheDir" -ErrorAction SilentlyContinue }
+else {
+    $Cache = Get-ChildItem "$GmRoaming\Cache\GMS2CACHE\SDPproject_*" -Directory -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -match "^SDPproject_[0-9A-F]{8}$" } | Select-Object -First 1
+}
 if (-not $Cache -or -not (Test-Path (Join-Path $Cache.FullName "macros.json"))) {
     throw "project cache not found - open + run the project in the GameMaker IDE once first" }
 
@@ -40,8 +52,8 @@ $UserDir = Get-ChildItem $GmRoaming -Directory |
 if (-not $UserDir) { throw "no GameMaker user folder under $GmRoaming - log into the IDE once" }
 
 $AppDll = Join-Path $GmProgram "GameMaker-LTS2026.dll"
-$Out    = Join-Path $GmTemp "SDPproject7_CLI_WIN"
-$Bff    = Join-Path $GmTemp "build-cli-win-sdp.bff"
+$Out    = Join-Path $GmTemp $OutDir
+$Bff    = Join-Path $GmTemp "build-$OutDir.bff"
 New-Item -ItemType Directory -Force $Out | Out-Null
 if (-not $LogPath) { $LogPath = Join-Path $GmTemp "win-run-sdp.log" }
 

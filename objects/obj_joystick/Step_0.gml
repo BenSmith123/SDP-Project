@@ -35,7 +35,6 @@ if joystick_exists(1)
     
     
     
-    //if joystick_check_button(1,5) {global.error = joystick_rpos(1)}
     
     // avoids buttons being held down (ONLY BUTTON PRESS EVENTS BELOW)
     if waiting_release = true

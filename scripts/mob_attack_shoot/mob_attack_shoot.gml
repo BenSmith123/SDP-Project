@@ -40,7 +40,7 @@ function mob_attack_shoot()
 
 function mob_attack_ground_slam()
 {
-	var p = obj_player
+	var p = instance_find(obj_player, 0) // written to below - never the object index (YYC)
 	
 	if !instance_exists(p) { exit }
 

@@ -1,7 +1,7 @@
 ///description - handle sprites!
 
 // hold the hit frame - every branch below sets image_speed again
-if (player_hit_stop() > 0)
+if (hit_stop > 0)
 {
 	image_speed = 0
 	exit
