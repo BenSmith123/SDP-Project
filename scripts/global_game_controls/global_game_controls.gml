@@ -2,7 +2,7 @@
 function global_game_controls()
 {
 	
-	if !global.is_game_master { exit }
+	if !is_developer_mode { exit }
 	
 	// TEMP DEBUG
 	if keyboard_check_pressed(ord("E"))
@@ -36,7 +36,7 @@ function global_game_controls()
 		//    }
 	}
 
-	if keyboard_check_pressed(ord("1")) { global.show_debug = !global.show_debug }
+	if keyboard_check_pressed(ord("1")) { is_show_debug = !is_show_debug }
     
 	if instance_exists(obj_player)
 	{
@@ -61,12 +61,9 @@ function global_game_controls()
 		
 		if keyboard_check_pressed(ord("M"))
 	    {
-			global.system = global.system == SystemType.Desktop
-				? SystemType.Mobile
-				: SystemType.Desktop
-				
-			global.is_mobile = global.system == SystemType.Mobile
-			global.is_desktop = global.system == SystemType.Desktop
+			global.device_type = is_desktop()
+				? DeviceType.Mobile
+				: DeviceType.Desktop
 
 			initialise_game_display()
 			room_restart()
@@ -80,7 +77,7 @@ function global_game_controls()
     
 	if keyboard_check_pressed(vk_f1) {show_message_async(get_game_controls_text() + get_game_debug_controls_text())}
 
-	if keyboard_check_pressed(vk_f2) { global.overall_view = !global.overall_view; room_restart() }
+	if keyboard_check_pressed(vk_f2) { global.debug.show_full_view = !global.debug.show_full_view; room_restart() }
 	
 	if keyboard_check_pressed(vk_f9) 
 	{ 
@@ -105,6 +102,6 @@ function global_game_controls()
 		
     
 
-	// instance_deactivate_region(view_xview[0],view_yview[0],WIDTH,HEIGHT,false,true)
+	// instance_deactivate_region(view_xview[0],view_yview[0],screen_w,screen_h,false,true)
 
 }

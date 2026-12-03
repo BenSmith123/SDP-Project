@@ -1,5 +1,5 @@
 
-depth = ObjectDepth.Item
+depth = Depth.Item
 image_speed = 0
 item_details = {} // set by creator
 

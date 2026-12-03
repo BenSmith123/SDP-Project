@@ -21,7 +21,7 @@ function create_shop_items(button_height = 80, listing_offset = 0)
 		var cost = sell_details.cost
 		var sellable_type = sell_details.type
 		
-		var item_listing = instance_create_depth(dialog_x_center_left, item_y, ObjectDepth.HUDItem, obj_shop_forsale_item)
+		var item_listing = instance_create_depth(dialog_x_center_left, item_y, Depth.HUDItem, obj_shop_forsale_item)
 		item_listing.cost = cost
 		item_listing.sellable_type = sellable_type
 		item_listing.top_y = item_start_y-20 // top to start fading out

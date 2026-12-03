@@ -45,7 +45,7 @@ create_player_inventory_items = function()
 		var inventory_item_id = inv_item[0]
 		var inventory_item_amount = inv_item[1]
 		
-		var item = instance_create_depth(dialog_x_center_right, item_y, ObjectDepth.HUDItem, obj_shop_inventory_item)
+		var item = instance_create_depth(dialog_x_center_right, item_y, Depth.HUDItem, obj_shop_inventory_item)
 		item.top_y = item_start_y-20 // top to start fading out
 		item.bottom_y = scroll_region_item_obj.y + scroll_region_item_obj.region_height - 50 // fade out bottom
 		item.scrollable_controller = scroll_region_item_obj

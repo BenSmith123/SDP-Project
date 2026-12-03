@@ -1,12 +1,12 @@
 {
   "$GMScript":"v1",
-  "%Name":"console_log",
+  "%Name":"GameTuning",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"console_log",
+  "name":"GameTuning",
   "parent":{
-    "name":"Helpers",
-    "path":"folders/Scripts/General/Helpers.yy",
+    "name":"Scripts",
+    "path":"folders/Scripts.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

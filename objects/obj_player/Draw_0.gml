@@ -27,7 +27,7 @@ if sprite_weapon_attack != undefined && sprite_index == sprite_attack
 
 
 // DEBUG
-if global.show_debug
+if is_show_debug
 {	
 	draw_sprite(mask_index, 0, x, y)
     draw_set_halign(fa_center)

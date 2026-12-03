@@ -4,7 +4,7 @@ draw_set_halign(fa_left)
 draw_set_valign(fa_top)
 draw_text(x,y, get_game_controls_text())
 
-if global.is_game_master
+if is_developer_mode
 {
 	draw_text(x+400,y, get_game_debug_controls_text())
 }

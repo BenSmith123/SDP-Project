@@ -1,5 +1,5 @@
 
-depth = ObjectDepth.NPCspeech
+depth = Depth.SpeechBubble
 
 text = "" // set by NPC
 

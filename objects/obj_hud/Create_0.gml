@@ -1,5 +1,5 @@
 
-depth = ObjectDepth.HUD
+depth = Depth.HUD
 
 health_colour = 0
 low_health_alpha = 0
@@ -7,7 +7,7 @@ low_health_alpha = 0
 instance_create(x,y,obj_pause_button)
 
 // create on screen buttons for mobile
-if (global.system == SystemType.Mobile)
+if (is_mobile())
 {
 	initialise_virtual_key_globals()
 	create_mobile_virtual_keys()

@@ -13,14 +13,3 @@ function get_game_build_id()
 	var str_length = string_length(build_time_str)
 	return string_copy(build_time_str, str_length-3, str_length)
 }
-
-
-function get_os_name()
-{
-	if os_type == os_windows return "Desktop (Windows)"
-	if os_type == os_android return "Android"
-	if os_type == os_ios return "iOS"
-	if os_type == os_macosx return "Desktop (Mac)"
-
-	return "Unknown OS"
-}

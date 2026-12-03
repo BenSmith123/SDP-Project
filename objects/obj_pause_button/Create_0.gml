@@ -1,7 +1,7 @@
 
 image_speed = 0
 
-depth = ObjectDepth.OverlayScreen
+depth = Depth.OverlayScreen
 
 paused = false
 paused_surface = -1

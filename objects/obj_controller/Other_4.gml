@@ -1,6 +1,6 @@
 
-depth = ObjectDepth.Controller
-part_system_depth(global.fx,ObjectDepth.Effect)
+depth = Depth.Controller
+part_system_depth(global.fx,Depth.Effect)
 
 // fade in
 var transition = instance_create(x, y, obj_map_transition)

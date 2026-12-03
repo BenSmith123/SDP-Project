@@ -1,5 +1,5 @@
 
-depth = ObjectDepth.HUD-10
+depth = Depth.HUD-10
 image_speed = 0
 
 width = 180

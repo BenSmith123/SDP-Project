@@ -1,6 +1,6 @@
 
 image_speed = 0
-depth = ObjectDepth.HUDItem
+depth = Depth.HUDItem
 
 gui_x = xstart
 gui_y = ystart

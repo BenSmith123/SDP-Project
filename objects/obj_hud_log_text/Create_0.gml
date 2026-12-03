@@ -1,7 +1,7 @@
 
-depth = ObjectDepth.HUD-10
+depth = Depth.HUD-10
 
-y_start_pos = 94 // HEIGHT - 10
+y_start_pos = 94 // screen_h - 10
 
 start_fade = false
 alarm[0] = 120

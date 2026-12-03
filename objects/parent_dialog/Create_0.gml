@@ -1,7 +1,7 @@
 
 title = "" // set by child
 
-depth = ObjectDepth.HUD
+depth = Depth.HUD
 
 instance_deactivate_object(obj_hud)
 instance_deactivate_object(obj_pause_button)
@@ -22,7 +22,7 @@ dialog_width_half = dialog_width / 2
 var dialog_width_quarter = dialog_width / 4
 
 
-dialog_center_x = global.screen_w / 2
+dialog_center_x = screen_w / 2
 
 dialog_x_left = dialog_center_x - dialog_width_half // left side x position
 dialog_x_right = dialog_center_x + dialog_width_half // right x position

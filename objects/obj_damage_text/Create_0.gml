@@ -1,5 +1,5 @@
 
-depth = ObjectDepth.DamageText
+depth = Depth.DamageText
 image_alpha = 2
 
 image_xscale = 0

@@ -1,5 +1,5 @@
 
-depth = ObjectDepth.Coin
+depth = Depth.Coin
 
 image_speed = 0
 

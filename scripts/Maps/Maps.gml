@@ -90,7 +90,7 @@ function set_block_defaults(spr)
 	with (obj_block) 
 	{ 
 		sprite_index = spr 
-		depth = ObjectDepth.Tiles
+		depth = Depth.Block
 		image_speed = 0
 	}
 	

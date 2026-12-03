@@ -1,9 +1,9 @@
 {
   "$GMScript":"v1",
-  "%Name":"Constants",
+  "%Name":"env_config",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"Constants",
+  "name":"env_config",
   "parent":{
     "name":"Scripts",
     "path":"folders/Scripts.yy",
