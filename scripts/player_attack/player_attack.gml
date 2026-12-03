@@ -4,7 +4,7 @@ function player_attack()
 	if can_attack == false { exit }
 
 	can_attack = false
-	alarm[0] = max(1, round(global.tuning.player.attack_cooldown / player_attack_speed_mult())) // can attack again
+	alarm[0] = max(1, round(global.tuning.player.attack_cooldown / attack_speed_mult)) // can attack again
 
 	if is_on_ladder
 	{
@@ -46,11 +46,6 @@ function player_attack_execute()
 }
 
 
-// W3b's stat multipliers - fall back to 1 until obj_player's Create exposes them
-function player_attack_speed_mult() { return variable_instance_get(id, "attack_speed_mult") ?? 1 }
-function player_projectile_speed_mult() { return variable_instance_get(id, "projectile_speed_mult") ?? 1 }
-function player_knockback_mult() { return variable_instance_get(id, "knockback_mult") ?? 1 }
-
 // steps of hit-stop left on the player (deal_damage_to_mob sets it) - End Step can run before
 // the first Step in a new room, so read it through a fallback until Create owns it (W4)
 function player_hit_stop() { return variable_instance_get(id, "hit_stop") ?? 0 }
@@ -90,12 +85,13 @@ function player_attack_melee()
 
 	if (is_enemy_infront && is_enemy_in_range)
 	{
-		var damage = calculate_damage(attack, accuracy, enemy.defence)
-		deal_damage_to_mob(enemy, damage, {
+		var hit = roll_player_damage(enemy.defence)
+		deal_damage_to_mob(enemy, hit.damage, {
 			weapon_type: player_weapon_type(),
 			dir_x: image_xscale,
 			launch: attack_airborne, // swinging mid-air pops the mob up - juggles
-			knockback_mult: player_knockback_mult(),
+			is_critical: hit.is_critical,
+			knockback_mult: knockback_mult,
 			melee: true
 		})
 	}
@@ -105,14 +101,15 @@ function player_attack_melee()
 function player_attack_projectile()
 {
 	var x_pos = x + (image_xscale * global.tuning.player.projectile_spawn_offset)
-	var bullet_speed = image_xscale * global.tuning.player.projectile_speed * player_projectile_speed_mult()
+	var bullet_speed = image_xscale * global.tuning.player.projectile_speed * projectile_speed_mult
 
 	var bullet_y = (bbox_top + bbox_bottom) / 2 // body centre - the player's origin is at the feet
 	var bullet = instance_create(x_pos, bullet_y, obj_projectile_player)
-	bullet.attack = attack
-	bullet.accuracy = accuracy
+	// the shot carries the stats it was fired with - the roll happens on impact (Collision_ai_parent)
+	bullet.damage = damage
+	bullet.crit = crit
 	bullet.weapon_type = player_weapon_type()
-	bullet.knockback_mult = player_knockback_mult()
+	bullet.knockback_mult = knockback_mult
 
 	bullet.speed = bullet_speed
 	bullet.sprite_index = sprite_projectile

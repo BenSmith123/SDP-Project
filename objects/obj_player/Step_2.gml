@@ -19,7 +19,7 @@ if is_on_ladder
 if attacking
 {
     sprite_index = sprite_attack
-	image_speed = 0.2 * player_attack_speed_mult()
+	image_speed = 0.2 * attack_speed_mult
 
 	// create projectile or do damage on last frame
 	var animation_end = image_index >= image_number - 1 // >= : a fast attack can skip the exact frame

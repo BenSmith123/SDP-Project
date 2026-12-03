@@ -36,6 +36,7 @@ function deal_damage_to_mob(mob, damage, hit = {})
 	var kb_power = 1 - mob.knockback_resist
 	var kb_x = is_undefined(weapon_type) ? mob_tune.hit_knockback_x : tune.knockback[$ weapon_type]
 	kb_x *= knockback_mult * kb_power
+	if (is_critical) { kb_x *= tune.crit_knockback_mult }
 	if (killed) { kb_x *= tune.kill_knockback_mult }
 
 	var airborne = place_empty(mob.x, mob.y + 1, obj_block)

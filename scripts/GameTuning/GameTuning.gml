@@ -127,9 +127,10 @@ function load_game_tuning()
 		combat: {
 			// knockback impulse (px/step) per weapon type, x the player's knockback_mult,
 			// x (1 - mob.knockback_resist). Untyped hits use mob.hit_knockback_x
-			knockback: { sword: 8, bow: 5, thrown: 3.5 },
+			knockback: { sword: 10, bow: 5, thrown: 3.5 },
+			crit_knockback_mult: 1.5,   // a crit shoves harder
 			kill_knockback_mult: 1.6,   // the killing blow flings the body harder
-			knockback_decay_ground: 0.86, // kb velocity kept per step while on the floor
+			knockback_decay_ground: 0.88, // kb velocity kept per step while on the floor
 			knockback_decay_air: 0.97,    // ...and while airborne (carries further off a ledge)
 			knockback_stop: 0.3,        // below this px/step the knockback is over
 			launch_vspeed: -10,         // upward hit (player airborne / projectile flying up) pops the mob
