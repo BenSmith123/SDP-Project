@@ -115,7 +115,7 @@ set_weapon_sprites = function()
 }
 set_weapon_sprites()
 
-collision_tilemap = layer_tilemap_get_id("CollisionTiles")
+collision_tilemap = layer_exists("CollisionTiles") ? layer_tilemap_get_id("CollisionTiles") : -1 // only the template room has one
 
 // cached from tuning - read every step (End Step)
 friction_power = tune.friction_power

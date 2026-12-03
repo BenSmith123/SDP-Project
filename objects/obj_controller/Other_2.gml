@@ -16,6 +16,10 @@ game_crash_report_to_discord() // check for game crash file & post to discord
 exception_unhandled_handler(function(error) { on_game_crash(error) })
 
 
+// TEMP W4: boot room from an env var so one build can start in every room
+var boot_room = environment_get_variable("W4_BOOT_ROOM")
+if (boot_room != "" && room_exists(asset_get_index(boot_room))) { room_goto(asset_get_index(boot_room)); exit }
+
 // go to the map the player was on
 var room_index = asset_get_index(store.game.current_map_name)
 
