@@ -1,6 +1,4 @@
-	// camera zoom: - / = on the main row (189 / 187) or the numpad
-	if keyboard_check_pressed(189) || keyboard_check_pressed(vk_subtract) { print("cam zoom ", camera_adjust_zoom(-0.25)) }
-	if keyboard_check_pressed(187) || keyboard_check_pressed(vk_add) { print("cam zoom ", camera_adjust_zoom(0.25)) }/// @description dev-only hotkeys - ran by global_game_controls every step. Keep clear of the
+/// @description dev-only hotkeys - ran by global_game_controls every step. Keep clear of the
 ///   player keys (WASD, arrows, space, E, F, I, P); the mobile debug menu uses the same functions
 function debug_controls()
 {
@@ -26,9 +24,9 @@ function debug_controls()
 	if keyboard_check_pressed(ord("M")) { debug_toggle_device_type() }
 	if keyboard_check_pressed(ord("T")) { debug_toggle_slowmo() }
 
-	// camera zoom - / = (189 / 187 are the main-row keys on Windows). Enable once W2b's camera_adjust_zoom lands
-	// if keyboard_check_pressed(189) || keyboard_check_pressed(vk_subtract) { print("cam zoom ", camera_adjust_zoom(-0.25)) }
-	// if keyboard_check_pressed(187) || keyboard_check_pressed(vk_add) { print("cam zoom ", camera_adjust_zoom(0.25)) }
+	// camera zoom: - / = on the main row (189 / 187) or the numpad
+	if keyboard_check_pressed(189) || keyboard_check_pressed(vk_subtract) { print("cam zoom ", camera_adjust_zoom(-0.25)) }
+	if keyboard_check_pressed(187) || keyboard_check_pressed(vk_add) { print("cam zoom ", camera_adjust_zoom(0.25)) }
 
 	if keyboard_check_pressed(vk_f2) { debug_toggle_full_view() }
 	if keyboard_check_pressed(vk_f10) { global.came_from_left_map = false; move_to_map(true) }
