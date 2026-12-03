@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_mob_training_bot",
-    "path":"sprites/spr_mob_training_bot/spr_mob_training_bot.yy",
+    "name":"spr_mob_blob_red",
+    "path":"sprites/spr_mob_blob_red/spr_mob_blob_red.yy",
   },
   "spriteMaskId":null,
   "visible":true,

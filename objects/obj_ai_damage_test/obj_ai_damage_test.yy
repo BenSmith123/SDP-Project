@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_drone",
-    "path":"sprites/spr_drone/spr_drone.yy",
+    "name":"spr_mob_drone",
+    "path":"sprites/spr_mob_drone/spr_mob_drone.yy",
   },
   "spriteMaskId":null,
   "visible":true,

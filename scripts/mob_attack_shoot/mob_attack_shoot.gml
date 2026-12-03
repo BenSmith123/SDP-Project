@@ -12,7 +12,8 @@ function mob_attack_shoot()
 
 	var bullet_speed = image_xscale * tune.projectile_speed
     
-	var bullet = instance_create(x+bullet_x,y, projectile_obj)
+	var bullet_y = (bbox_top + bbox_bottom) / 2 // body centre - mob origins are at the feet
+	var bullet = instance_create(x+bullet_x, bullet_y, projectile_obj)
 	bullet.sprite_index = sprite_projectile
 	bullet.attack = attack
 	bullet.accuracy = accuracy

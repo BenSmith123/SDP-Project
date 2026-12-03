@@ -27,14 +27,10 @@ drop_distance = 150 // how far below a player is before dropping down
 detect_distance = 120 // how far can an ai spot a player
 health_run_percent = 0 // percent that health has to be before running away
 
-sprite_stand = spr_mob_training_bot
-sprite_walk = spr_mob_training_bot
-sprite_jump = spr_mob_training_bot
-sprite_dead = spr_mob_training_bot_dead
-sprite_attack = spr_mob_training_bot
-
-animated_death = true
-
-image_speed = 0.3
+sprite_stand = spr_mob_blob_red
+sprite_walk = spr_mob_blob_red
+sprite_jump = spr_mob_blob_red
+sprite_dead = spr_mob_blob_red_dead
+sprite_attack = spr_mob_blob_red
 
 mob_after_initialised() // don't remove

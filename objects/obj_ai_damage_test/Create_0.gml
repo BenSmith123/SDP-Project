@@ -27,11 +27,12 @@ drop_distance = 150 // how far below a player is before dropping down
 detect_distance = 120 // how far can an ai spot a player
 health_run_percent = 20 // percent that health has to be before running away
 
-sprite_stand = spr_drone_walking
-sprite_walk = spr_drone_walking
-sprite_jump = spr_drone
-sprite_dead = spr_drone_dead
-sprite_attack = spr_drone_walking
+sprite_stand = spr_mob_drone
+sprite_walk = spr_mob_drone
+sprite_jump = spr_mob_drone
+sprite_dead = spr_mob_drone
+sprite_attack = spr_mob_drone
+dead_blend = c_gray
 
 image_speed = 0.1
 

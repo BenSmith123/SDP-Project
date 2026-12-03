@@ -2,6 +2,7 @@
   "$GMObject":"",
   "%Name":"obj_mob_drone",
   "eventList":[
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":8,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
@@ -33,8 +34,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_drone",
-    "path":"sprites/spr_drone/spr_drone.yy",
+    "name":"spr_mob_drone",
+    "path":"sprites/spr_mob_drone/spr_mob_drone.yy",
   },
   "spriteMaskId":null,
   "visible":true,

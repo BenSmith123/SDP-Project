@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_mob_4_stand",
-    "path":"sprites/spr_mob_4_stand/spr_mob_4_stand.yy",
+    "name":"spr_mob_spider_poison",
+    "path":"sprites/spr_mob_spider_poison/spr_mob_spider_poison.yy",
   },
   "spriteMaskId":null,
   "visible":true,

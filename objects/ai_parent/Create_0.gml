@@ -17,7 +17,6 @@ friction = tune.friction
 // automatically show when debugging is on
 show_main_variables = is_show_debug
 show_detect_distance = false
-show_debug_3 = false
 
 // IN-GAME
 enemy = obj_player // nearest enemy
@@ -100,6 +99,7 @@ sprite_projectile = spr_projectile_laser
 projectile_obj = obj_projectile_mob_basic
 
 animated_death = false
+dead_blend = c_white // tint for the dead body - mobs without a dead sprite reuse their live one darkened
 
 image_speed = 0.1
 // friction = 0.25
