@@ -5,6 +5,13 @@ player_set_start_position()
 // store room for when game is next loaded
 store.game.current_map_name = room_get_name(room)
 
+//if is_mobile() {
+instance_create(screen_w * 0.8, 32, obj_button_open_inventory)
+instance_create(screen_w * 0.7, 32, obj_button_open_stats)
+if is_developer_mode { instance_create(screen_w * 0.6, 32, obj_button_open_debug) }
+
+if store.settings.joystick_enabled { instance_create(x,y,obj_joystick) }
+
 var tune = global.tuning.player
 
 state = "-" // temporary (testing)

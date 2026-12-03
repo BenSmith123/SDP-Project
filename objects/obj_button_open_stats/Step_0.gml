@@ -1,5 +1,5 @@
 
-if store.game.stat_points > 0
+if store.stats.points_unspent > 0
 {
 	image_speed = 0.05
 }

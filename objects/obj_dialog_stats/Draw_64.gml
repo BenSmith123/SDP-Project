@@ -1,30 +1,42 @@
 
 event_inherited()
 
-scr_text_2()
-draw_text(dialog_center_x-120, dialog_y_top+100, "Stat points: " +string(store.game.stat_points))
+var unspent = store.stats.points_unspent
+var allocated = store.stats.allocated
+var temp_mods = stats_player_temp_mods()
 
-scr_text_4()
-draw_set_halign(fa_left)
+// unspent points
+font_style_center_normal(font_main_small)
+draw_text_outline(dialog_center_x, points_y, $"Stat points: {unspent}", c_black, unspent > 0 ? c_yellow : c_white)
 
-var attack_with_equip = store.game.attack * (1 + store.game.equip_damage_multiplier)
-var equip_text = string(store.game.equip_damage_multiplier * 100) + "%"
+// column headings
+font_style_normal(font_body_xsmall)
+draw_set_color(c_silver)
+draw_text_outline(label_x, row_start_y - 30, "Stat", c_black, c_silver)
+draw_text_outline(breakdown_x, row_start_y - 30, "base + points + gear", c_black, c_silver)
 
-var stats_text = @"
-Damage: "+string(round((store.game.attack/2) + store.game.accuracy)) +" ~ "+string(attack_with_equip) +@"
+var keys = stats_keys()
+for (var i = 0; i < array_length(keys); i++)
+{
+	var key = keys[i]
+	var row_y = row_start_y + i * row_height
+	var parts = stats_breakdown(key, allocated, store.game.level, temp_mods)
 
-Attack: "+string(attack_with_equip)+ $" ({equip_text} from equipped items)" +@"
+	font_style_normal(font_body_small)
+	draw_set_valign(fa_middle)
+	draw_text_outline(label_x, row_y, stats_label(key))
 
-Speed: "+string(store.game.walk_speed) +@"
-Jump: "+string(store.game.jump) +@"
+	draw_set_halign(fa_right)
+	draw_text_outline(value_x, row_y, stats_format(key, parts.final), c_black, parts.alloc > 0 || parts.gear != 0 ? c_yellow : c_white)
 
-Heal time (sec): "+string(store.game.heal_time) +@"
-Knockback: 20" +@"
+	var breakdown = $"{stats_format(key, parts.base)} + {stats_format(key, parts.alloc)} + {stats_format(key, parts.gear)}"
+	if (parts.temp != 0) { breakdown += $" + {stats_format(key, parts.temp)} (effect)" }
 
+	font_style_normal(font_body_xsmall)
+	draw_set_valign(fa_middle)
+	draw_text_outline(breakdown_x, row_y, breakdown, c_black, c_silver)
 
-Total mobs killed: "+string(store.game.statistics.mob_kills) +@"
-
-Mobs killed since last death: "+string(store.game.statistics.mob_kills_current)
-		
-draw_text(dialog_x_left+80, dialog_y_top+240, stats_text)
-
+	// points in this stat sit between the -/+ buttons
+	font_style_center_normal(font_body_small)
+	draw_text_outline((minus_x + plus_x) / 2, row_y, string(allocated[$ key]))
+}

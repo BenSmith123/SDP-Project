@@ -1,17 +1,9 @@
 
 if disabled { exit }
 
-if is_plus_button
+switch (kind)
 {
-	var new_value = current_glob_value + 1
-	store.game[$ global_var_name] = new_value
-	store.game.stat_points--
+	case "plus":   stats_allocate(stat_key, 1) break
+	case "minus":  stats_allocate(stat_key, -1) break
+	case "respec": stats_respec() break
 }
-else
-{
-	var new_value = current_glob_value - 1
-	store.game[$ global_var_name] = new_value
-	store.game.stat_points++
-}
-
-update_player_stats()
