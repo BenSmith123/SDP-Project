@@ -51,7 +51,7 @@ function player_attack_execute()
 function player_weapon_type()
 {
 	if melee_attack { return "sword" }
-	if sprite_attack == spr_player_shoot { return "bow" }
+	if sprite_attack == skin_sprite("shoot") { return "bow" }
 	return "thrown"
 }
 

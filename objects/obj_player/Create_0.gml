@@ -92,28 +92,20 @@ move_jump_down = false
 move_attack = false
 move_temp = false // debug
 
-sprite_stand = spr_player_stand
-sprite_walk = spr_player_walk
-sprite_jump = spr_player_jump
-sprite_jump_in_direction = spr_player_jump
-sprite_climb = spr_player_climb
-sprite_dead = spr_player_dead
-sprite_index = sprite_stand
-
 // the equipped weapon decides the attack animation, projectile and melee/ranged
 set_weapon_sprites = function()
 {
 	var equip = get_item(store.game.equip_item_id_primary)
 	if is_undefined(equip) { exit }
 
-	sprite_attack = equip.sprite_player_attack
+	sprite_attack = skin_attack_sprite(equip.sprite_player_attack)
 	sprite_carrying = equip.sprite_carrying
 	sprite_projectile = equip.sprite_projectile
 	sprite_weapon_attack = equip.sprite_attacking
 	melee_attack = is_undefined(sprite_projectile)
 	animated_attack = sprite_get_number(sprite_attack) > 1
 }
-set_weapon_sprites()
+player_apply_skin() // stand/walk/jump/climb/dead + set_weapon_sprites() from store.meta.skin (scripts/Skins)
 
 collision_tilemap = layer_exists("CollisionTiles") ? layer_tilemap_get_id("CollisionTiles") : -1 // only the template room has one
 

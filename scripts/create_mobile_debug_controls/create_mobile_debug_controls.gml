@@ -26,6 +26,7 @@ function create_mobile_debug_controls()
 		},
 		{ text: "Performance test UI", action: function() { show_debug_overlay(!is_debug_overlay_open()); debug_close_menu() } },
 		{ text: "Debugging mode", action: function() { debug_toggle_show_debug() } },
+		{ text: "Next skin", action: function() { skin_next() } },
 
 		// column 2 - world
 		{ text: "< Previous Map", action: function() { move_to_map(true) } },

@@ -13,7 +13,7 @@ switch (kind)
 		break
 	case "respec":
 		var spent = stats_points_allocated()
-		text = $"Respec ({spent})"
+		text = $"Reset ({spent})"
 		sprite_index = spr_button_bg_3
 		disabled = spent <= 0
 		break

@@ -23,6 +23,7 @@ function debug_controls()
 	if keyboard_check_pressed(ord("R")) { debug_reload_map() }
 	if keyboard_check_pressed(ord("M")) { debug_toggle_device_type() }
 	if keyboard_check_pressed(ord("T")) { debug_toggle_slowmo() }
+	if keyboard_check_pressed(ord("K")) { skin_next() }
 
 	// camera zoom: - / = on the main row (189 / 187) or the numpad
 	if keyboard_check_pressed(189) || keyboard_check_pressed(vk_subtract) { print("cam zoom ", camera_adjust_zoom(-0.25)) }

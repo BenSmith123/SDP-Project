@@ -17,6 +17,6 @@ var alpha = clamp(image_alpha, 0, 1)
 
 draw_sprite_ext(sprite_index, 0, screen_w / 2, 0, 3, 1, 0, c_white, alpha) // message background
 
-font_style_center_normal(font_main_small)
+font_style_center_normal(font_body_small)
 draw_set_alpha(alpha)
 draw_text_outline(screen_w / 2, 50, text[1]) // current message

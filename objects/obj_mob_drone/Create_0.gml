@@ -34,5 +34,6 @@ sprite_jump = spr_mob_drone
 sprite_dead = spr_mob_drone
 sprite_attack = spr_mob_drone
 dead_blend = c_gray
+hover_height = 10 // draw-time only (ai_parent Draw) - the origin and mask sit at the feet like every other mob
 
 mob_after_initialised() // don't remove

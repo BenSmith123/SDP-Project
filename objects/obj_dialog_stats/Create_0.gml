@@ -1,5 +1,5 @@
 // the stat screen (design doc 7a): one row per tuning.stats.keys with its final value, the
-// base + points + gear breakdown and a -/+ button; unspent points on top, free respec at the bottom
+// base + points + gear breakdown and a -/+ button; unspent points on top, free reset at the bottom
 
 dialog_height = 520
 dialog_y_top = (screen_h - dialog_height) / 2
