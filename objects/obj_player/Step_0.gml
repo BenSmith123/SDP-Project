@@ -3,10 +3,8 @@ move_direction = ""
 
 player_camera()
 
-// hit-stop: a landed melee hit freezes the player for a few steps (deal_damage_to_mob).
-// W4: move the guard into Create (W3b owns it this wave)
-if (!variable_instance_exists(id, "hit_stop")) { hit_stop = 0 }
-if (hit_stop > 0)
+// hit-stop: a landed melee hit freezes the player for a few steps (deal_damage_to_mob)
+if (player_hit_stop() > 0)
 {
 	hit_stop -= 1
 	exit

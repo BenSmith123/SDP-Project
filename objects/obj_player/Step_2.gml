@@ -1,7 +1,7 @@
 ///description - handle sprites!
 
 // hold the hit frame - every branch below sets image_speed again
-if (hit_stop > 0)
+if (player_hit_stop() > 0)
 {
 	image_speed = 0
 	exit
@@ -23,8 +23,9 @@ if attacking
 
 	// create projectile or do damage on last frame
 	var animation_end = image_index >= image_number - 1 // >= : a fast attack can skip the exact frame
-	if animation_end
+	if animation_end && !attack_fired
 	{
+		attack_fired = true
 		player_attack_execute()
 		alarm[1] = global.tuning.player.attack_sprite_time_animated // stop attack sprite
 	}

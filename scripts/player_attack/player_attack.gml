@@ -20,6 +20,8 @@ function player_attack()
 	image_index = 0 // restart the animation
 
 	attacking = true
+	attack_fired = false // animated attacks fire once from Step_2's last-frame check
+	attack_airborne = !grounded // a swing started mid-air launches (the animation lands after the player does)
 
 	// animated attack, wait for the correct attack frame (end-step)
 	if animated_attack { exit }
@@ -49,6 +51,10 @@ function player_attack_speed_mult() { return variable_instance_get(id, "attack_s
 function player_projectile_speed_mult() { return variable_instance_get(id, "projectile_speed_mult") ?? 1 }
 function player_knockback_mult() { return variable_instance_get(id, "knockback_mult") ?? 1 }
 
+// steps of hit-stop left on the player (deal_damage_to_mob sets it) - End Step can run before
+// the first Step in a new room, so read it through a fallback until Create owns it (W4)
+function player_hit_stop() { return variable_instance_get(id, "hit_stop") ?? 0 }
+
 /// @desc "sword" / "bow" / "thrown" from the equipped weapon's attack animation - keys tuning.combat.knockback
 function player_weapon_type()
 {
@@ -65,9 +71,10 @@ function player_attack_melee()
 
 	var attack_range = image_xscale * melee_attack_range
 
-	// slightly above or below the player still hits the mob
+	// the bodies overlap vertically (with some slack) - origins are at the feet and the hovering
+	// mob art sits above its origin, so compare bounding boxes, not y
 	var y_tolerance = global.tuning.player.melee_hit_y_tolerance
-	var y_position_meeting = y > enemy.bbox_top - y_tolerance && y < enemy.bbox_bottom + y_tolerance
+	var y_position_meeting = enemy.bbox_bottom > bbox_top - y_tolerance && enemy.bbox_top < bbox_bottom + y_tolerance
 	if (y_position_meeting == false) { exit }
 
 	var facing_left = image_xscale == -1
@@ -87,7 +94,7 @@ function player_attack_melee()
 		deal_damage_to_mob(enemy, damage, {
 			weapon_type: player_weapon_type(),
 			dir_x: image_xscale,
-			launch: !grounded, // swinging mid-air pops the mob up - juggles
+			launch: attack_airborne, // swinging mid-air pops the mob up - juggles
 			knockback_mult: player_knockback_mult(),
 			melee: true
 		})
@@ -100,7 +107,8 @@ function player_attack_projectile()
 	var x_pos = x + (image_xscale * global.tuning.player.projectile_spawn_offset)
 	var bullet_speed = image_xscale * global.tuning.player.projectile_speed * player_projectile_speed_mult()
 
-	var bullet = instance_create(x_pos, y, obj_projectile_player)
+	var bullet_y = (bbox_top + bbox_bottom) / 2 // body centre - the player's origin is at the feet
+	var bullet = instance_create(x_pos, bullet_y, obj_projectile_player)
 	bullet.attack = attack
 	bullet.accuracy = accuracy
 	bullet.weapon_type = player_weapon_type()
