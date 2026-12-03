@@ -17,7 +17,6 @@ friction = tune.friction
 // automatically show when debugging is on
 show_main_variables = is_show_debug
 show_detect_distance = false
-show_debug_3 = false
 
 // IN-GAME
 enemy = obj_player // nearest enemy
