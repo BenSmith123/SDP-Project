@@ -460,6 +460,139 @@ Done 2 Dec 2026:
    PID; never check out branches in the main folder. W2 worktrees removed.
 
 
+## 8. Gate checklist (W4, 3 Dec 2026)
+
+`rework` is integrated and builds clean on runtime 2026.1.1.30 (Windows VM,
+Developer config). Every room boots, the smoke tests below pass. This is the
+hand-over for Ben's ten-minute gate play (section 2, "Phase 1 gate").
+
+### What to open
+
+1. Reload the project in the IDE (it was closed throughout; the `.yyp` and
+   `.resource_order` on disk are the truth - 478 assets, audited both ways).
+2. Build config **Developer** (top-right dropdown), target Windows VM, Run.
+3. The game boots into the last saved map (`%LOCALAPPDATA%\SDPproject7\save_v001`);
+   `0` wipes the save to a fresh level-1 start in `room_test` if you want a
+   clean run. `F1` lists every key.
+
+### The ten-minute script
+
+Keys: WASD / arrows move, W double-jumps, Space attacks, E talks, I inventory,
+P pause, Esc closes a dialog (and in Developer: save + quit). Debug: `1`
+overlay, `2` teleport to cursor, `3` exp to next level, `4` spawn a small mob
+at the cursor, `5` +1000 coins, `6` kill all, `R` reload map, `F10`/`F11`
+previous/next map, `F2` whole room, `-`/`=` zoom, `T` slow-mo (use it to
+watch a hit), `F9` fullscreen.
+
+1. **Plains (3 min).** `F11` from the village (or `F10` from cave_small) until
+   the "Plains" banner. Walk, double-jump between the ledges, drop down. Feel:
+   does the walk speed and jump arc read as a platformer, not a slide? Find
+   the drones and the Knight: sword swings should land with a short freeze
+   (hit-stop), a white flash, sparks and an orange damage number; the mob
+   gets shoved along the floor and stunned for a third of a second. Take a
+   hit: you get a short fixed shove plus i-frames, a grey "hurt" number.
+   Press `3` once at some point: level-up banner, "+3 stat points", the Stats
+   button pulses.
+2. **cave_small (3 min).** Its drones patrol ledges. Knock one off an edge:
+   the knockback carries further in the air (`knockback_decay_air`), the body
+   falls, and if it leaves the room it dies without a body (loot lands where
+   it last stood). Jump and swing while airborne or swing at a jumping mob:
+   the mob pops up (launch) and a second hit in the air resets it to a
+   juggle. Climb the rope. Talk to the Statistics professor (E), walk away -
+   the dialog closes itself.
+3. **test_mobs (3 min).** Every mob type on one floor; the Behemoth and "??"
+   hit hard, so `6` first if you just want targets, then `4` at the cursor for
+   drones / training bots. Open **Stats** (HUD button), put the points into
+   Damage, close, hit the Damage test dummy: numbers go up, the shove gets
+   stronger with crit (crit chance is a stat too - buy a few and watch for
+   the bigger number + harder shove). Respec, put the same points into Jump
+   and Move speed, feel the difference. Switch weapons through the inventory
+   (I): bow and shuriken shove less than the sword (`combat.knockback`).
+4. **Last minute.** Esc to save and quit, Run again: same map, same spot,
+   same HP, allocation and coins. That is the whole save path.
+
+Pass = "I want to keep playing this". Fail = write why into section 9 and
+stop; phase 2 planning does not start on a fail.
+
+### Known rough edges (W3c report + W4 pass)
+
+- Thrown-weapon knockback is subtle (3.5 vs the sword's 10) and the wall
+  bounce is small (`wall_bounce_loss` 0.4) - intended as a starting point.
+- Hit-stop is 3 steps (5 on a kill); some will want more.
+- Dragons barely move (their walk speed is the old rip's) and keep the
+  MapleStory art for now (decision 2 Dec).
+- Crits only come from the roll (`stats.crit` chance); there is no guaranteed
+  crit, so a 0% build never sees the big number.
+- Levelling several times in a row queues one banner per level, so a stale
+  "Level 3" can show while the HUD already says 5 (cosmetic).
+- Dialog text (shop, inventory, bank) is still the old Arial `scr_text_*`
+  style - phase 2 restyles it with the Item structs. The `obj_show_debug_game_controls`
+  text in `room_test_mobs` is placed at x 140 and runs off the left edge.
+- Mobile touch controls compile but are untested on this pass (`M` toggles
+  the mobile view).
+
+### Tuning keys to tweak each feel
+
+All in `scripts/GameTuning/GameTuning.gml` (`global.tuning`), live after a Run:
+
+- **Hit weight:** `combat.hit_stop_steps` / `hit_stop_kill_steps`,
+  `combat.flash_steps`, `combat.shake_crit` / `shake_launch` / `shake_kill_large`.
+- **Shove:** `combat.knockback.{sword,bow,thrown}`, `crit_knockback_mult`,
+  `kill_knockback_mult`, `knockback_decay_ground` / `_air`, `knockback_stop`,
+  `wall_bounce_loss`; per mob `knockback_resist` (0-1) in its Create.
+- **Launch / juggle:** `combat.launch_vspeed`, `combat.juggle_vspeed`,
+  `combat.stun_steps` (or a mob's `hit_stun_time`).
+- **Falling off:** `combat.fall_death_margin`, `combat.land_dust_min_vspeed`.
+- **Player hit reaction:** `player.hit_knockback_x` / `hit_knockback_y`,
+  `player.can_be_hit_time` (i-frames).
+- **Stats:** `stats.base.*` (level-1 numbers) and `stats.per_point.*` (what a
+  point buys), `level.tiers` (exp per level), `stats.points_per_level`.
+- **Movement:** `player.friction_power`, `player.grav_speed`, `stats.base.jump`
+  / `move_speed`.
+- **Camera:** `camera.*` (follow smoothing, zoom, shake decay).
+- **Damage numbers:** `combat.max_damage_texts`.
+
+### What W4 fixed (branch `rework-w4-integration`)
+
+- `obj_player` owns `hit_stop` from Create; the `player_hit_stop()` fallback
+  getter is gone.
+- `obj_coin` / `obj_vent` read `global.pfx.*`; the `global.fx_coin_pickup` /
+  `fx_steam_vent` aliases are deleted.
+- Dragon dead body is a grey-tinted dragon frame (`dead_blend = c_gray`);
+  `spr_player_legacy_dead`, `spr_player_attack_2`, `spr_player_attack_5`
+  (all unreferenced) deleted with their `.yyp` / `.resource_order` lines.
+- `_local/run-windows.ps1` takes `-ProjectDir`, `-OutDir`, `-CacheDir`;
+  `win-screenshot.ps1` takes `-Pid`; the `run-windows` skill documents
+  stop/capture by PID, the UTF-16 log, the shared-cache hazard, one output
+  folder per worktree and the `Runner.exe -game` rerun.
+- Dead code removed: `obj_controller` KeyPress_8 (commented-out Android
+  pause), `__view_get` / `global.error` comment leftovers; the damage-number
+  cap moved into `tuning.combat.max_damage_texts`.
+- **Merge fallout:** W2e's camera-zoom hotkeys had landed outside
+  `debug_controls()` (ran once at init) while the in-function copies stayed
+  commented out - `-`/`=` did nothing. Fixed.
+- **YYC traps:** `mob_attack_ground_slam` wrote `p.vel_x` through
+  `var p = obj_player`, `obj_joystick` wrote `move_*` through `obj = obj_player`
+  - both now hold `instance_find(obj_player, 0)`.
+- Dead `object63` (unregistered `path0`, placed nowhere) deleted.
+- `obj_player` Create guards the `CollisionTiles` tilemap lookup (only
+  `room_template_playable` has that layer - the warning fired in every other
+  room).
+- `get_player_stats_text` used GM1 `#` newlines - real `\n` now.
+- `.gitattributes` with `* text=auto eol=lf` + binary rules; one
+  "Normalise line endings to LF" commit (235 files).
+- Audits run clean: `.yyp` <-> disk <-> `.resource_order` both ways, every
+  room instance and creation-order id resolves, every object `spriteId` /
+  `parentObjectId` / event file exists, no reserved-word locals, no
+  `break`/`continue` outside a loop.
+- Smoke-tested on the Windows VM build (evidence in the W4 report): every
+  room boots; debug keys 1/3/4/5/6/-/=/F2; save -> quit -> reboot keeps
+  map/position/coins/level/allocation, `0` resets; level-up gives points,
+  Stats +/- and Respec change the live damage; sword / bow shove, launch,
+  kill fling, ledge fall, no mob dies at spawn, NPC dialog closes on
+  walk-away; nametags, health bars, damage numbers, banners; F9 fullscreen
+  keeps the 1280x720 GUI framing.
+
 ## 9. Open questions
 
 (Moved to section 2 as answered. Agents stop on anything listed here.)
