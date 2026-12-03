@@ -2,14 +2,15 @@ function mob_attack_shoot()
 {
 	
 	// TODO - replace this will cool-down vars (move out of shoot script & put in mob_attack)
-	alarm[0] = 90 // can shoot again
-	alarm[4] = 15 // turn off sprite
-	
+	var tune = global.tuning.mob
+	alarm[0] = tune.shoot_cooldown // can shoot again
+	alarm[4] = tune.shoot_sprite_time // turn off sprite
+
 	var bullet_x = facing_left
-		? -20
-		: 20
-	
-	var bullet_speed = image_xscale * 8 // TODO - speed variable instead
+		? -tune.projectile_spawn_offset
+		: tune.projectile_spawn_offset
+
+	var bullet_speed = image_xscale * tune.projectile_speed
     
 	var bullet = instance_create(x+bullet_x,y, projectile_obj)
 	bullet.sprite_index = sprite_projectile
@@ -47,7 +48,8 @@ function mob_attack_ground_slam()
 		var player_was_hit = deal_damage_to_player(p) 
 		if player_was_hit
 		{
-			p.vel_x = x < p.x ? 20 : -20
+			var knockback = global.tuning.mob.ground_slam_knockback
+			p.vel_x = x < p.x ? knockback : -knockback
 			
 			// create spark fx on player
 			with (p) { effect_create_spark_blue() }

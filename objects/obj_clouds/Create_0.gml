@@ -1,6 +1,6 @@
 
 
-// depth = ObjectDepth.Clouds // changing the depth will break the filters
+// depth = Depth.Clouds // changing the depth will break the filters
 
 sprite_index = choose(spr_cloud_1, spr_cloud_2, spr_cloud_3)
 

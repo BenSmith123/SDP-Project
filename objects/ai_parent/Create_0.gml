@@ -10,17 +10,19 @@
 //                            |_|            |___/ 
 // (used in game - not modified by different mobs)
 
-friction = 0.1
+var tune = global.tuning.mob
+
+friction = tune.friction
 
 // automatically show when debugging is on
-show_main_variables = global.show_debug
+show_main_variables = is_show_debug
 show_detect_distance = false
 show_debug_3 = false
 
 // IN-GAME
 enemy = obj_player // nearest enemy
 image_xscale = choose(-1,1) // which way to start walking
-depth = ObjectDepth.Mob
+depth = Depth.Mob
 attacker = "" // player that attacked
 state = "Spawn.." // debug
 spawner = noone // id of the spawner object - used to count num of active AI
@@ -41,7 +43,7 @@ speed_in_direction = 0 // hspeed or negative hspeed (depending on direction)
 stunned = false // temporarily stop moving when hit
 
 // idle random
-alarm[1] = irandom_range_frames(2, 14)
+alarm[1] = irandom_range_frames(tune.idle_first_min, tune.idle_first_max)
 
 image_alpha = 0
 alarm[6] = 1 // fade in
@@ -79,13 +81,13 @@ has_attack_ability = false // projectiles, skills etc.
 attack_distance = 0 // distance before attacking player
 stay_while_attacking = false // prevent movement while in attack
 animated_attack = false
-do_damage_frame = 5 // image index of animation on when to deal the damage (only for animated attacks)
+do_damage_frame = tune.do_damage_frame // image index of animation on when to deal the damage (only for animated attacks)
 
 block_distance = 0 // distance for checking how far away blocks are (before jumping)
 jump_block_height = 0 // how high a block can be for ai to try jump
-drop_distance = 150 // how far below a player is before dropping down
-detect_distance = 120 // how far can an ai spot a player
-health_run_percent = 20 // percent that health has to be before running away
+drop_distance = tune.drop_distance // how far below a player is before dropping down
+detect_distance = tune.detect_distance // how far can an ai spot a player
+health_run_percent = tune.health_run_percent // percent that health has to be before running away
 
 sprite_stand = sprite_index
 sprite_walk = sprite_index

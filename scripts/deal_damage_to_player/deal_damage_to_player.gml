@@ -30,8 +30,9 @@ function deal_damage_to_player(player)
 	player.is_on_ladder = false
 	
 	// knockback physics
-	player.vel_x = x < player.x ? 5 : -5 // TODO - knockback variable depending on mob type?
-	player.vel_y = -8
+	var knockback_x = global.tuning.player.hit_knockback_x // TODO - knockback variable depending on mob type?
+	player.vel_x = x < player.x ? knockback_x : -knockback_x
+	player.vel_y = global.tuning.player.hit_knockback_y
 	
 	return true
 }

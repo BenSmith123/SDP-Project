@@ -1,3 +1,3 @@
 
-depth = ObjectDepth.Effect
+depth = Depth.Effect
 image_speed = 0

@@ -3,7 +3,7 @@ event_inherited()
 
 name = "Knight"
 
-text = global.is_mobile 
+text = is_mobile() 
 	? "You can chat to NPC's when your close enough"
 	: "Press E to interact with NPC's"
 	

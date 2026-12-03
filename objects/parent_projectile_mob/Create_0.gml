@@ -1,5 +1,5 @@
 
-depth = ObjectDepth.Projectile
+depth = Depth.Projectile
 image_speed = 0
 
 // set by AI

@@ -32,7 +32,7 @@ function player_jump()
 		if second_jump == false // if hasnt already second jumped
 		{
 		    create_second_jump_fx = true
-			second_jump_fx_count = 20
+			second_jump_fx_count = global.tuning.player.double_jump_fx_steps
 		    vel_y = -jump;
 		    second_jump = true
 		}

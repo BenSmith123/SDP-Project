@@ -1,19 +1,21 @@
 
-depth = ObjectDepth.Player
+depth = Depth.Player
 player_set_start_position()
 
 // store room for when game is next loaded
 global.current_map_name = room_get_name(room)
 
-//if global.system == SystemType.Mobile {
-instance_create(WIDTH * 0.8, 32, obj_button_open_inventory)
-instance_create(WIDTH * 0.7, 32, obj_button_open_stats)
-instance_create(WIDTH * 0.6, 32, obj_button_open_debug)
+//if is_mobile() {
+instance_create(screen_w * 0.8, 32, obj_button_open_inventory)
+instance_create(screen_w * 0.7, 32, obj_button_open_stats)
+instance_create(screen_w * 0.6, 32, obj_button_open_debug)
 
 if global.joystick_enabled { instance_create(x,y,obj_joystick) }
 
+var tune = global.tuning.player
+
 state = "-" // temporary (testing)
-collision_distance = 5 // for when player is about to hit a block
+collision_distance = tune.collision_distance // for when player is about to hit a block
 
 hp = global.hp_last
 
@@ -27,14 +29,14 @@ can_attack = true
 attacking = false
 move_direction = "" // for when key or arrow is pressed
 can_be_hit = true // when the player can be hit again after taking damage
-can_be_hit_time = 60 // time in steps (1sec)
+can_be_hit_time = tune.can_be_hit_time // steps
 start_speed = global.walk_speed
 second_jump = false // see if its the players second jump
-melee_attack_range = 100
+melee_attack_range = tune.melee_attack_range
 disable_block_collision = false // used for jumping down through SLOPE blocks
 is_on_ladder = false
 create_second_jump_fx = false
-second_jump_fx_count = 20
+second_jump_fx_count = tune.double_jump_fx_steps
 
 head_x = 0 // the x position for the head (to match all player sprites)
 
@@ -72,11 +74,9 @@ set_weapon_sprites()
 
 collision_tilemap = layer_tilemap_get_id("CollisionTiles")
 
-// friction value applied to the character's horizontal movement every frame
-// the friction is reduced when the character is in mid-air
-friction_power = 0.5 // NOTE - changing to 1 might cause a bug where player sometimes faces other way after moving
-
-grav_speed = 1 // applied every frame
+// cached from tuning - read every step (End Step)
+friction_power = tune.friction_power
+grav_speed = tune.grav_speed
 
 vel_x = 0
 vel_y = 0

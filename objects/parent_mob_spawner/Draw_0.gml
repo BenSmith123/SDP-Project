@@ -1,5 +1,5 @@
 
-if global.show_debug
+if is_show_debug
 {
 	image_alpha = 0.4
 	image_blend = c_lime

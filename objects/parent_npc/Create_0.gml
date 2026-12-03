@@ -1,6 +1,6 @@
 
 image_speed = 0
-depth = ObjectDepth.NPC
+depth = Depth.NPC
 
 name = ""
 text = "Bla bla bla..."

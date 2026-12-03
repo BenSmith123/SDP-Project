@@ -1,5 +1,5 @@
 
-depth = ObjectDepth.HUD-1
+depth = Depth.HUD-1
 image_speed = 0
 
 // default but can be overridden

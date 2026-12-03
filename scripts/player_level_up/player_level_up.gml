@@ -12,7 +12,7 @@ function level_up()
 	}
 
 	// level limit
-	if global.level = HIGHEST_LEVEL {
+	if global.level = global.tuning.level.max_level {
 	    display_banner_message("You have reached the highest level")
 	    exit
 	}
@@ -39,58 +39,22 @@ function level_up()
 
 function level_up_increase_stats()
 {
-	// default stat increases per level (level 1~9)
-	var level = global.level,
-		stat_points = 0,
-		max_exp = 10,
-		max_hp = 0,
-		attack = 0,
-		defence = 0,
-		accuracy = 0
-		
-	if level > 4 // level 5~10
+	// the highest tier the current level has reached (tuning.level.tiers)
+	var tiers = global.tuning.level.tiers
+	var tier = tiers[0]
+	for (var i = 1; i < array_length(tiers); i++)
 	{
-		stat_points = 8
-		max_exp = 20
-	}
-		
-	if level > 10 // level 11~20
-	{
-		stat_points = 10
-		max_exp = 100
-		attack = 10
-		defence = 1
-	}
-	
-	if level > 20 // 21~30
-	{
-		stat_points = 0 // start auto-assigning
-		
-		max_exp = 200
-		max_hp = 5
-		attack = 15
-		accuracy = 2
-		defence = 2
-	}
-	
-	if level > 30 // 30+
-	{
-		max_exp = 400
-		max_hp = 10
-		attack = global.level // ? is this OP
-		defence = 3
-		accuracy = 4
+		if global.level >= tiers[i].from_level { tier = tiers[i] }
 	}
 
-	global.stat_points += stat_points
+	global.stat_points += tier.stat_points
 
-	global.max_exp += max_exp
-	
-	global.max_hp += max_hp
-	global.attack += attack
-	global.defence += defence
-	global.accuracy += accuracy
-	
+	global.max_exp += tier.max_exp
+
+	global.max_hp += tier.max_hp
+	global.attack += tier.attack + tier.attack_per_level * global.level
+	global.defence += tier.defence
+	global.accuracy += tier.accuracy
 }
 
 

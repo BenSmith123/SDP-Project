@@ -8,7 +8,7 @@ var c4 = c_white
 
 if low_health_alpha != 0
 {
-    draw_sprite_stretched_ext(spr_hit_effect,0,0,0,WIDTH,HEIGHT,image_blend,low_health_alpha)
+    draw_sprite_stretched_ext(spr_hit_effect,0,0,0,screen_w,screen_h,image_blend,low_health_alpha)
 }
 
 
@@ -55,7 +55,7 @@ draw_text_colour(316,58,string(global.experience/global.max_exp*100)+"%", c1, c2
 
 
 
-// draw_text(WIDTH-20,64,string(global.current_kills)+ " kills")
+// draw_text(screen_w-20,64,string(global.current_kills)+ " kills")
 
 
 

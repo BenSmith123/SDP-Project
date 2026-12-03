@@ -1,6 +1,6 @@
 
 image_speed = 0
-depth = ObjectDepth.OverlayScreen
+depth = Depth.OverlayScreen
 
 fade_speed = 0.15
 

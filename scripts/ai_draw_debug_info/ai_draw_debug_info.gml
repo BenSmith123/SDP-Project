@@ -1,6 +1,6 @@
 function ai_draw_debug_info() 
 {
-	if global.show_debug = false { exit }
+	if is_show_debug = false { exit }
 	
 	if keyboard_check_pressed(ord("7")) {show_main_variables = !show_main_variables}
 	if keyboard_check_pressed(ord("8")) {show_detect_distance = !show_detect_distance}

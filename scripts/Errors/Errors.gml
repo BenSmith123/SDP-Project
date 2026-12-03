@@ -22,7 +22,7 @@ function on_game_crash(error)
 	
 	// NOTE - you cannot POST to discord on game crash - event is async/queued and will only sometimes work
 	
-	if global.game_crash_show_error
+	if global.reporting.crash_show_popup_error
 	{
 		show_message(error.longMessage)
 	}
@@ -33,7 +33,7 @@ function on_game_crash(error)
 ///@description - save the error as JSON to file
 function game_crash_write_to_file(error)
 {
-	var file_name = global.game_crash_error_file
+	var file_name = global.reporting.crash_error_file
 	
 	// delete any existing error file
     if file_exists(file_name) { file_delete(file_name) }
@@ -50,7 +50,7 @@ function game_crash_write_to_file(error)
     file_text_write_string(file, error_text)
     file_text_close(file)
 	
-	show_debug_message($"Saved error in ${working_directory + global.game_crash_error_file}")
+	show_debug_message($"Saved error in ${working_directory + global.reporting.crash_error_file}")
 }
 
 
@@ -58,7 +58,7 @@ function game_crash_write_to_file(error)
 // if crash report file exists (is same build as current game too), post contents to discord
 function game_crash_report_to_discord()
 {
-	var file_name_with_path = working_directory + global.game_crash_error_file
+	var file_name_with_path = working_directory + global.reporting.crash_error_file
 	if !file_exists(file_name_with_path) { exit }
 	
 	var file = file_text_open_read(file_name_with_path)
@@ -73,7 +73,7 @@ function game_crash_report_to_discord()
 	}
 	
 	// send to discord!
-	if global.game_crash_log_to_discord { post_to_discord(file_content) }
+	if global.reporting.log_to_discord { post_to_discord(file_content) }
 
-	file_delete(global.game_crash_error_file)
+	file_delete(global.reporting.crash_error_file)
 }

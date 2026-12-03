@@ -1,2 +1,2 @@
 
-depth = ObjectDepth.Ladder
+depth = Depth.Ladder

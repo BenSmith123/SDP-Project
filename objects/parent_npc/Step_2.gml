@@ -21,7 +21,7 @@ if can_interact == false
 }
 	
 if mobile_key_exists { obj_arrow_key_attack.sprite_index = spr_mobile_key_chat }
-if keyboard_check_pressed(ord("E")) || global.is_mobile && keyboard_check_pressed(vk_space) // virtual key for attacking is space
+if keyboard_check_pressed(ord("E")) || is_mobile() && keyboard_check_pressed(vk_space) // virtual key for attacking is space
 { 
 	event_user(0)
 	has_interacted = true

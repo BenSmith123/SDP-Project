@@ -32,7 +32,7 @@ for (var i = 0; i < num_of_slots; i++)
 // check if the item_details is not empty (item or equip has been selected)
 if struct_exists(selected_item_details, "name")
 {
-	var details_x = WIDTH/2+16
+	var details_x = screen_w/2+16
 	var details_y = 276
 	
 	draw_sprite(selected_item_details.sprite, 0, details_x+10, details_y+8)

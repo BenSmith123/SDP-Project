@@ -19,7 +19,7 @@ function test_skill_damage_all()
 	
 	with(ai_parent)
 	{
-		//console_log(object_get_name(id))
+		//print(object_get_name(id))
 		// name = distance_to_object(obj_player)
 		//if distance_to_object(obj_player) < 200
 		{ 

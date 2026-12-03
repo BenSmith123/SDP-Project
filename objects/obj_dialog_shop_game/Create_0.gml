@@ -28,7 +28,7 @@ shop_items =
 		title: "Game developer controls",
 		description: "Change class, spawn mobs, teleport etc.",
 		sprite: spr_heart_pickup,
-		on_purchase: function() { global.is_game_master = true }
+		on_purchase: function() { is_developer_mode = true }
 	}
 ]
 

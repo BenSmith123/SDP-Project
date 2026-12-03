@@ -5,14 +5,14 @@ function initialise_virtual_key_globals()
 	global.vk_left_x = 60
 	global.vk_right_x = 220
     
-	global.vk_jump_x = WIDTH-280 // jump
-	global.vk_jump_down_x = WIDTH-140
+	global.vk_jump_x = screen_w-280 // jump
+	global.vk_jump_down_x = screen_w-140
 	
-	global.vk_y = HEIGHT-160 // y for both left and right keys
+	global.vk_y = screen_h-160 // y for both left and right keys
 	
 	// attack 
-	global.vk_attack1_x = WIDTH-150
-	global.vk_attack1_y = HEIGHT-280
+	global.vk_attack1_x = screen_w-150
+	global.vk_attack1_y = screen_h-280
 
 	global.vk_size = 140 // size of the virtual key AND sprite
 }

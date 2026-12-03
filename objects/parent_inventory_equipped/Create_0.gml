@@ -1,5 +1,5 @@
 
-depth = ObjectDepth.HUDItem
+depth = Depth.HUDItem
 image_speed = 0
 
 

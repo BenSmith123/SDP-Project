@@ -2,8 +2,8 @@ function create_mobile_debug_controls()
 {
 	
 	// create close button
-	var three_quarter_screen_x = global.screen_w/2+global.screen_w/4
-	var three_quarter_screen_y = global.screen_h/2+global.screen_h/4
+	var three_quarter_screen_x = screen_w/2+screen_w/4
+	var three_quarter_screen_y = screen_h/2+screen_h/4
 
 	var close_button = instance_create(three_quarter_screen_x, three_quarter_screen_y, obj_dialog_close_button)
 	close_button.obj_to_destroy_on_close = obj_button_mobile_debug
@@ -70,7 +70,7 @@ function create_mobile_debug_controls()
 		},
 		{
 			text: "Debugging mode",
-			action: function() { global.show_debug = !global.show_debug }
+			action: function() { is_show_debug = !is_show_debug }
 		},
 		//// SECOND ROW
 		{
@@ -97,7 +97,7 @@ function create_mobile_debug_controls()
 			action: function() 
 			{
 				var mob = choose(obj_mob_training_bot_fly, obj_mob_drone)
-				instance_create_depth(obj_player.x+200, obj_player.y-60, ObjectDepth.Mob, mob)
+				instance_create_depth(obj_player.x+200, obj_player.y-60, Depth.Mob, mob)
 			}
 		},
 		{
@@ -105,7 +105,7 @@ function create_mobile_debug_controls()
 			action: function() 
 			{
 				var mob = choose(obj_mob_dragon, obj_ai_2, obj_mob_unknown)
-				instance_create_depth(obj_player.x+200, obj_player.y-60, ObjectDepth.Mob, mob)
+				instance_create_depth(obj_player.x+200, obj_player.y-60, Depth.Mob, mob)
 				debug_close_menu()
 			}
 		},
@@ -134,7 +134,7 @@ function create_mobile_debug_controls()
 		},
 	]
 	
-	var start_column = WIDTH / 5
+	var start_column = screen_w / 5
 
 	var start_y = 150
 	var y_gap = 64

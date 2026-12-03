@@ -4,7 +4,7 @@ function initialise_particle_system()
 	// CREATE FX: part_particles_create(global.fx,x,y,global.fx_steam_vent,1)
 
 	global.fx = part_system_create()
-	part_system_depth(global.fx,ObjectDepth.Effect)
+	part_system_depth(global.fx,Depth.Effect)
 
 
 	global.spark_fx_red = part_type_create()

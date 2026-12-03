@@ -5,14 +5,14 @@ function post_to_discord(discord_message)
 	if discord_message == "" { exit }
 	
 	// log all http requests - incase some are fired unintentionally
-	console_log(discord_message)
+	print(discord_message)
 	
-	if global.show_debug { log_player_message($"Discord message sent") }
+	if is_show_debug { log_player_message($"Discord message sent") }
 	
 	var discord_webhook_url = "https://discord.com/api/webhooks/1202975924212203580/JKKXdrTcJm7wwSxhOKHKG2pwngGZ1BSzVyQ8ESTeArI4l7wMEkAqhr-B8--lBxcm_yA8"
 	
-	var os_name = get_os_name()
-	var discord_bot_name = $"{os_name} v{global.game_version} #{global.game_build_id}\n"
+	var os_name = get_device_os_name()
+	var discord_bot_name = $"{os_name} v{global.build.game_version} #{global.build.game_build_id}\n"
 
 	var request_body = 
 	{

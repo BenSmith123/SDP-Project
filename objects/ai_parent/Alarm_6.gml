@@ -2,5 +2,5 @@
 
 if image_alpha == 1 { exit }
 
-image_alpha += 0.05
+image_alpha += global.tuning.mob.fade_in_alpha_per_step
 alarm[6] = 1

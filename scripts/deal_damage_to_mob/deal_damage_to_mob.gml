@@ -30,12 +30,13 @@ function deal_damage_to_mob(mob, damage)
 		mob.image_xscale = is_to_left_of_mob ? -image_xscale : image_xscale
 	
 		// knock enemy back in direction the projectile was facing
-		mob.hspeed = is_to_left_of_mob ? 3 : -3
-		mob.vspeed = -2
-		
+		var knockback_x = global.tuning.mob.hit_knockback_x
+		mob.hspeed = is_to_left_of_mob ? knockback_x : -knockback_x
+		mob.vspeed = global.tuning.mob.hit_knockback_y
+
 		// stun mob!
 		mob.stunned = true
-		mob.alarm[7] = 45
+		mob.alarm[7] = global.tuning.mob.hit_stun_time
 	}
 	
 	// kill mob if health is too low

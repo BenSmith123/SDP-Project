@@ -13,7 +13,7 @@ function mob_attack_perform_animated()
 		attacking = false
 		stay = false
 		sprite_index = sprite_walk
-		alarm[0] = 120 // cooldown until attack again
+		alarm[0] = global.tuning.mob.attack_cooldown_animated // cooldown until attack again
 		stunned = false // disable stunned to allow knockback since animation is over
 	}
 }
