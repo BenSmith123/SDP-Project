@@ -19,7 +19,7 @@ if attacking
 	if animation_end
 	{
 		player_attack_execute()
-		alarm[1] = 10 // stop attack sprite
+		alarm[1] = global.tuning.player.attack_sprite_time_animated // stop attack sprite
 	}
 	exit
 }

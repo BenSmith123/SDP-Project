@@ -1,12 +1,15 @@
 
+// lose exp and coins
+var coins_lost = round(global.coins * global.tuning.death.coin_loss_percent / 100)
+var experience_lost = round(global.experience * global.tuning.death.exp_loss_percent / 100)
+
 // statistics
 global.player_deaths += 1
-global.coins_lost += global.coins
-global.experience_lost += global.experience
+global.coins_lost += coins_lost
+global.experience_lost += experience_lost
 
-// lose exp and coins
-global.experience = 0
-global.coins = 0
+global.coins -= coins_lost
+global.experience -= experience_lost
 global.mob_kills_current = 0
 
 

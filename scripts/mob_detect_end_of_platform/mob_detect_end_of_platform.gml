@@ -2,7 +2,7 @@ function mob_detect_end_of_platform()
 {
 	if !is_on_ground { exit }
 	
-	var end_gap = image_xscale * 20 // 20 or -20px earlier to turn
+	var end_gap = image_xscale * global.tuning.mob.platform_edge_gap // px earlier to turn
 		
 	// if end of platform detected
 	if place_empty(x+(speed_in_direction + end_gap),bbox_bottom+16,obj_block)
@@ -17,7 +17,7 @@ function mob_detect_end_of_platform()
 			// drop off platform if chasing
 			if aggressive || has_been_attacked { exit }
 			
-			var should_jump = random_chance(3)
+			var should_jump = random_chance(global.tuning.mob.platform_edge_jump_chance)
 			if (should_jump)
 			{
 				vspeed = -jump

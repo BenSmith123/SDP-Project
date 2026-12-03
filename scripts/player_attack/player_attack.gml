@@ -4,7 +4,7 @@ function player_attack()
 	if can_attack == false { exit }
    
    	can_attack = false
-	alarm[0] = 30 // can attack again
+	alarm[0] = global.tuning.player.attack_cooldown // can attack again
 	
 	if is_on_ladder
 	{
@@ -27,7 +27,7 @@ function player_attack()
 	// instant attack!
 	player_attack_execute()
 	
-	alarm[1] = 20 // stop the attacking sprite
+	alarm[1] = global.tuning.player.attack_sprite_time // stop the attacking sprite
 }
 
 
@@ -54,8 +54,9 @@ function player_attack_melee()
 	
 	var attack_range = image_xscale * melee_attack_range
 	
-	// 20px above or below the player still hit the mob
-	var y_position_meeting = y > enemy.bbox_top-20 && y <enemy.bbox_bottom+20
+	// slightly above or below the player still hits the mob
+	var y_tolerance = global.tuning.player.melee_hit_y_tolerance
+	var y_position_meeting = y > enemy.bbox_top - y_tolerance && y < enemy.bbox_bottom + y_tolerance
 	if (y_position_meeting == false) { exit }
 	
 	var facing_left = image_xscale == -1
@@ -81,8 +82,8 @@ function player_attack_melee()
 
 function player_attack_projectile() 
 {
-	var x_pos = x + (image_xscale * 20)
-	var bullet_speed = image_xscale * 14
+	var x_pos = x + (image_xscale * global.tuning.player.projectile_spawn_offset)
+	var bullet_speed = image_xscale * global.tuning.player.projectile_speed
 	
 	var bullet = instance_create(x_pos, y, obj_projectile_player)
 	bullet.attack = attack
@@ -104,7 +105,7 @@ function player_attack_projectile()
 // returns noone or the closest mob that is in range, not behind a wall and not too far above
 function get_mob_to_shoot_at()
 {
-	var target_dist = 500
+	var target_dist = global.tuning.player.projectile_target_distance
 	
 	with ai_parent
 	{

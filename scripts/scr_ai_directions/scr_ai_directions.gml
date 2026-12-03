@@ -7,7 +7,7 @@ function ai_turn_around()
 		state = "Turn around"
 
 	    can_turn = false
-	    alarm[2] = 60
+	    alarm[2] = global.tuning.mob.turn_cooldown
 
 	    image_xscale = -image_xscale
 	}

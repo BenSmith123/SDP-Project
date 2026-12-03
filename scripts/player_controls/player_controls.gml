@@ -32,12 +32,12 @@ function player_controls()
 	if move_attack
 	{
 		// prevent attack animation if trying to interact with NPC
-		var mobile_near_npc = global.is_mobile && instance_exists(obj_npc_speech_bubble)
+		var mobile_near_npc = is_mobile() && instance_exists(obj_npc_speech_bubble)
 		if mobile_near_npc
 		{
 			// disable attacking for a split second since finger may still be on the attack button
 			can_attack = false
-			alarm[0] = 15 // can attack again
+			alarm[0] = global.tuning.player.npc_attack_block_time // can attack again
 		}
 		
 		var is_moving = move_left || move_right

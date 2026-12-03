@@ -1,8 +1,7 @@
 
 set_alarm()
 
-// 1/3 chances of not spawning
-var skip_spawn = random_chance(3)
+var skip_spawn = random_chance(global.tuning.spawner.skip_spawn_chance)
 if skip_spawn { exit }
 
 if mob_count < mobs_to_spawn
