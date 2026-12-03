@@ -89,7 +89,12 @@ function load_game_tuning()
 			zoom_view_scale: 0.75,   // view size vs screen when zoom_view is on (mobile default)
 			zoom_view_y_offset: 40,  // zoomed view sits this many px higher so half the screen is not floor
 			parallax_far: 0.25,      // Parallax1 layer scroll factor
-			parallax_near: 0.5       // Parallax2
+			parallax_near: 0.5,      // Parallax2
+			// event-driven screen shake (trauma system, see player_camera): offset =
+			// shake_max_px * trauma, decaying by shake_decay per step. Callers add
+			// 0.06-0.6 trauma - a heavy hit (0.25) kicks +-12px for ~8 steps
+			shake_max_px: 50,
+			shake_decay: 0.03        // trauma lost per step
 		},
 		level: {
 			max_level: 100,
