@@ -36,6 +36,7 @@ sprite_dead = spr_mob_drone_commander
 dead_blend = c_gray
 sprite_attack = sprite_index
 sprite_projectile = spr_projectile_rocket
+hover_height = 14 // draw-time only (ai_parent Draw) - origin and mask at the feet
 
 projectile_obj = obj_projectile_mob_tracking
 

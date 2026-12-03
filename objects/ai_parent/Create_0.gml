@@ -49,6 +49,7 @@ hit_stop_hspeed = 0
 hit_stop_vspeed = 0
 hit_stop_image_speed = 0
 flash = 0 // steps of white hit-flash left
+hover_height = 0 // drones: the art is drawn this far above y; physics, drops, nametag and mask stay at the real feet
 last_ground_x = x // a mob knocked off the map drops its loot where it last stood
 last_ground_y = y
 fell_off_map = false

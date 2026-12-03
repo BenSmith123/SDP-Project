@@ -64,14 +64,27 @@ function mob_drop_item(item_id, chance = 0)
 	}
 	
 	var item_details = get_item(item_id)
-	
-	var item = instance_create(x, y, obj_item_pickup_any)
-	item.sprite_index = item_details.sprite
+
+	var item = mob_drop_spawn(obj_item_pickup_any, item_details.sprite)
 	item.item_details = item_details
-	
-	// randomise where the item is dropped
-	item.hspeed = irandom_range(-3,3)
-    item.vspeed = irandom_range(-2,-4)
+}
+
+
+/// @desc spawn a drop resting on the floor, tossed in a random direction. Starts at the mob's feet and is
+/// nudged up out of any block it lands inside - basic_collision_and_gravity zeroes a drop that starts embedded,
+/// which is how drops ended up stuck in the ground
+function mob_drop_spawn(drop_obj, drop_sprite = undefined)
+{
+	var drop = instance_create(x, bbox_bottom, drop_obj)
+	with (drop)
+	{
+		if !is_undefined(drop_sprite) { sprite_index = drop_sprite }
+		var nudge = 64
+		while (place_meeting(x, y, obj_block) && nudge > 0) { y -= 1; nudge -= 1 }
+		hspeed = irandom_range(-3, 3)
+		vspeed = irandom_range(-2, -4)
+	}
+	return drop
 }
 
 
@@ -81,9 +94,6 @@ function mob_drop_coins(minimum = 0, maximum = 10)
     var coin_num = irandom_range(minimum, maximum)
     repeat(coin_num)
     {
-		var coin = instance_create(x,y,obj_coin)
-		// randomise where the item is dropped
-		coin.hspeed = irandom_range(-3,3)
-	    coin.vspeed = irandom_range(-2,-4)
+		mob_drop_spawn(obj_coin)
     }
 }
