@@ -173,7 +173,6 @@
     {"name":"obj_speed_boost","order":3,"path":"objects/obj_speed_boost/obj_speed_boost.yy",},
     {"name":"obj_stat_effect","order":4,"path":"objects/obj_stat_effect/obj_stat_effect.yy",},
     {"name":"obj_vent","order":20,"path":"objects/obj_vent/obj_vent.yy",},
-    {"name":"object63","order":2,"path":"objects/object63/object63.yy",},
     {"name":"parent_block_solid","order":10,"path":"objects/parent_block_solid/parent_block_solid.yy",},
     {"name":"parent_dialog_component","order":5,"path":"objects/parent_dialog_component/parent_dialog_component.yy",},
     {"name":"parent_dialog_shop","order":1,"path":"objects/parent_dialog_shop/parent_dialog_shop.yy",},

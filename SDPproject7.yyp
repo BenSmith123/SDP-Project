@@ -235,7 +235,6 @@
     {"id":{"name":"obj_stat_effect","path":"objects/obj_stat_effect/obj_stat_effect.yy",},},
     {"id":{"name":"obj_tips","path":"objects/obj_tips/obj_tips.yy",},},
     {"id":{"name":"obj_vent","path":"objects/obj_vent/obj_vent.yy",},},
-    {"id":{"name":"object63","path":"objects/object63/object63.yy",},},
     {"id":{"name":"parent_block_solid","path":"objects/parent_block_solid/parent_block_solid.yy",},},
     {"id":{"name":"parent_climbable","path":"objects/parent_climbable/parent_climbable.yy",},},
     {"id":{"name":"parent_dialog_component","path":"objects/parent_dialog_component/parent_dialog_component.yy",},},
