@@ -121,6 +121,7 @@ collision_tilemap = layer_tilemap_get_id("CollisionTiles")
 friction_power = tune.friction_power
 grav_speed = tune.grav_speed
 
+hit_stop = 0 // steps left of the melee hit freeze (deal_damage_to_mob sets it)
 vel_x = 0
 vel_y = 0
 
