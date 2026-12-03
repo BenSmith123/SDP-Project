@@ -69,7 +69,10 @@ function initialise_store()
 			fullscreen: false, // desktop only
 			zoom_view: is_mobile(), // smaller camera view - on by default on mobile
 			joystick_enabled: true,
-			haptics: true
+			haptics: true,
+			visual: {
+				screen_shake: true // camera_add_shake (player_camera) - motion-sensitivity toggle
+			}
 		},
 
 		// allocated stat points per stat (design doc 7a) - W3b fills these in; wiped by reset_game

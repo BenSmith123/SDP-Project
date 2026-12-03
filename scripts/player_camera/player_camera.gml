@@ -12,11 +12,9 @@ function camera_add_shake(amount)
 	global.shake_trauma = min(1, global.shake_trauma + amount)
 }
 
-// W2b placeholder - W2a store: read store.settings.visual.screen_shake once it lands
 function screen_shake_enabled()
 {
-	if (!variable_global_exists("_screen_shake_enabled")) { global._screen_shake_enabled = true }
-	return global._screen_shake_enabled
+	return store.settings.visual.screen_shake
 }
 
 
