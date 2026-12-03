@@ -9,11 +9,9 @@ var temp_mods = stats_player_temp_mods()
 font_style_center_normal(font_main_small)
 draw_text_outline(dialog_center_x, points_y, $"Stat points: {unspent}", c_black, unspent > 0 ? c_yellow : c_white)
 
-// column headings
+// breakdown column heading
 font_style_normal(font_body_xsmall)
-draw_set_color(c_silver)
-draw_text_outline(label_x, row_start_y - 30, "Stat", c_black, c_silver)
-draw_text_outline(breakdown_x, row_start_y - 30, "base + points + gear", c_black, c_silver)
+draw_text_outline(breakdown_x, row_start_y - 36, "base + points + gear", c_black, c_silver)
 
 var keys = stats_keys()
 for (var i = 0; i < array_length(keys); i++)

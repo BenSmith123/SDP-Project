@@ -8,7 +8,7 @@ event_inherited()
 
 title = $"{store.meta.name}'s stats"
 
-row_start_y = dialog_y_top + 132
+row_start_y = dialog_y_top + 140
 row_height = 34
 label_x = dialog_x_left + 36
 value_x = dialog_center_x - 60   // final value, right-aligned

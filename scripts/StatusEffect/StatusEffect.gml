@@ -21,13 +21,13 @@ function status_effect_apply(target, id_name, key, add, mult, seconds)
 	}
 	else
 	{
-		var old_mod = effect.mod
+		var old_mod = effect.effect_mod
 		with (target) { remove_stat_mod(old_mod) }
 	}
 
-	var mod = stats_mod(id_name, key, add, mult)
-	with (target) { add_stat_mod(mod) }
-	effect.mod = mod
+	var stat_mod = stats_mod(id_name, key, add, mult)
+	with (target) { add_stat_mod(stat_mod) }
+	effect.effect_mod = stat_mod
 	effect.alarm[0] = seconds * room_speed
 	return effect
 }
@@ -46,7 +46,7 @@ function status_effect_find(target, id_name)
 /// called by the timer (obj_stat_effect Alarm 0) - takes its mod off the target and goes
 function status_effect_end()
 {
-	var old_mod = mod
+	var old_mod = effect_mod
 	if instance_exists(effect_target)
 	{
 		with (effect_target) { remove_stat_mod(old_mod) }

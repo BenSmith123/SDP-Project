@@ -48,8 +48,8 @@ function stats_gear_mods()
 		{
 			for (var j = 0; j < array_length(item.stat_mods); j++)
 			{
-				var mod = item.stat_mods[j]
-				array_push(mods, stats_mod("gear", mod.key, mod[$ "add"] ?? 0, mod[$ "mult"] ?? 1))
+				var stat_mod = item.stat_mods[j]
+				array_push(mods, stats_mod("gear", stat_mod.key, stat_mod[$ "add"] ?? 0, stat_mod[$ "mult"] ?? 1))
 			}
 		}
 	}
@@ -72,10 +72,10 @@ function stats_apply_mods(value, key, mods)
 	var mult = 1
 	for (var i = 0; i < array_length(mods); i++)
 	{
-		var mod = mods[i]
-		if (mod.key != key) { continue }
-		add += mod.add
-		mult *= mod.mult
+		var stat_mod = mods[i]
+		if (stat_mod.key != key) { continue }
+		add += stat_mod.add
+		mult *= stat_mod.mult
 	}
 	return (value + add) * mult
 }
@@ -196,7 +196,7 @@ function stats_format(key, value)
 			return string(round(value * 100)) + "%"
 		case "jump":
 		case "move_speed":
-			return string(round(value * 10) / 10)
+			return value == round(value) ? string(round(value)) : string_format(value, 0, 1)
 		case "pickup_range":
 			return string(round(value)) + "px"
 	}

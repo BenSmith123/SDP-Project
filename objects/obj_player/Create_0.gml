@@ -27,16 +27,16 @@ hp = min(store.game.hp_last, max_hp)
 heal_time = tune.heal_time // seconds
 heal_amount = tune.heal_amount
 
-add_stat_mod = function(mod)
+add_stat_mod = function(stat_mod)
 {
-	array_push(stat_mods, mod)
+	array_push(stat_mods, stat_mod)
 	recompute_stats()
-	return mod
+	return stat_mod
 }
 
-remove_stat_mod = function(mod)
+remove_stat_mod = function(stat_mod)
 {
-	var i = array_get_index(stat_mods, mod)
+	var i = array_get_index(stat_mods, stat_mod)
 	if (i >= 0) { array_delete(stat_mods, i, 1) }
 	recompute_stats()
 }
