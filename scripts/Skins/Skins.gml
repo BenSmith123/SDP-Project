@@ -18,8 +18,8 @@ function initialise_skins()
 function skin_sprite(action, skin_index = store.meta.skin)
 {
 	var skin = global.skins[clamp(skin_index, 0, array_length(global.skins) - 1)]
-	var sprite = skin[$ action]
-	return is_undefined(sprite) ? global.skins[0][$ action] : sprite
+	var action_sprite = skin[$ action]
+	return is_undefined(action_sprite) ? global.skins[0][$ action] : action_sprite
 }
 
 /// @desc items name their attack animation as a skin-0 sprite (sprite_player_attack) - the same action on the given skin
