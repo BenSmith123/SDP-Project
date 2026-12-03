@@ -437,6 +437,22 @@ Done 2 Dec 2026:
 6. Known debt for W4: mixed CRLF/LF line endings across .gml (no effective
    `.gitattributes` rule) - add `* text=auto eol=lf` and one normalisation
    commit AFTER all W3 merges, never mid-wave.
+7. W2 complete 3 Dec 2026, `rework` = 299064d. Merged in order: W2b
+   (508dbaf), W2a (b1e1534), W2e (fb26945), W2c (d2f46ab), W2d (299064d).
+   Facts W3 relies on: `store.stats` = allocation struct (7a keys),
+   `store.game.statistics` = lifetime counters, legacy flat stats still in
+   `store.game.*` for W3b to replace; mirror globals + `store_mirror_seed/
+   sync` to delete in W3b; fonts `font_main_large/normal/small`,
+   `font_body_small/xsmall`, `font_damage_text` baked by
+   `_local/make_font_win.py` (copying Deployables font .yy does NOT work -
+   Igor never regenerates glyphs); `draw_text_outline*`, `font_style_*`;
+   `create_damage_text(target, dmg, crit, kind)`; `spr_health_bar_small`;
+   GUI = virtual 1280x720 via `screen_w/h`, `world_to_gui`, `is_in_view`,
+   `camera_add_shake`; debug hotkeys 1-8/0/R/M/T/-/=/F2/F10-12; crash file
+   `%LOCALAPPDATA%\SDPproject7\crash_report_v<build>.txt`; save file
+   `save_v001`. Agents work in their OWN worktree (`../SDPproject7-w3x`)
+   with their own build output folder and log prefix, stop runners by
+   PID; never check out branches in the main folder. W2 worktrees removed.
 
 
 ## 9. Open questions
