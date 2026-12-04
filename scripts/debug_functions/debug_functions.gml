@@ -32,6 +32,27 @@ function debug_give_coins(amount = 1000)
 	print($"gave {amount} coins -> {store.game.coins}")
 }
 
+function debug_give_stat_points(amount = 5)
+{
+	store.stats.points_unspent += amount
+	log_player_message($"+{amount} stat points (debug)")
+	print($"gave {amount} stat points -> {store.stats.points_unspent} unspent")
+}
+
+/// @description one of each equipable item; inventory_add stops with "Inventory full!" when out of slots
+function debug_give_all_equips()
+{
+	var items = global.all_items_array
+	var added = 0
+	for (var i = 0; i < array_length(items); i++)
+	{
+		if (items[i].type != ItemType.Equipable) { continue }
+		if !inventory_add(items[i]) { break }
+		added++
+	}
+	print($"gave {added} equip items")
+}
+
 function debug_level_up()
 {
 	level_up()

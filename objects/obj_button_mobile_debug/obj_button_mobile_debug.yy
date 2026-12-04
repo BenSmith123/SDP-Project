@@ -35,8 +35,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"Sprite257",
-    "path":"sprites/Sprite257/Sprite257.yy",
+    "name":"spr_button_bg_3",
+    "path":"sprites/spr_button_bg_3/spr_button_bg_3.yy",
   },
   "spriteMaskId":null,
   "visible":true,

@@ -8,8 +8,6 @@ function create_mobile_debug_controls()
 	close_button.obj_to_destroy_on_close = obj_button_mobile_debug
 	close_button.persistent = true
 
-	// NOTE - anonymous functions declared as struct values run in the struct's scope, not the
-	// instance's - use `with` (or the debug_* helpers) for anything that creates instances
 	var debug_buttons =
 	[
 		// column 1 - debug
@@ -27,6 +25,7 @@ function create_mobile_debug_controls()
 		{ text: "Performance test UI", action: function() { show_debug_overlay(!is_debug_overlay_open()); debug_close_menu() } },
 		{ text: "Debugging mode", action: function() { debug_toggle_show_debug() } },
 		{ text: "Next skin", action: function() { skin_next() } },
+		{ text: "Toggle full view", action: function() { debug_toggle_full_view() } },
 
 		// column 2 - world
 		{ text: "< Previous Map", action: function() { move_to_map(true) } },
@@ -49,23 +48,24 @@ function create_mobile_debug_controls()
 			}
 		},
 		{ text: "Kill all mobs", action: function() { debug_kill_all_mobs() } },
-		{ text: "Toggle full view", action: function() { debug_toggle_full_view() } },
 		{ text: "Zoom -", action: function() { print("cam zoom ", camera_adjust_zoom(-0.25)) } },
+		{ text: "Zoom +", action: function() { print("cam zoom ", camera_adjust_zoom(0.25)) } },
+		{ text: "Slow-mo", action: function() { debug_toggle_slowmo() }, disabled: !is_developer_mode },
 
 		// column 3 - player (dev builds only)
 		{ text: "Level up", action: function() { debug_level_up() }, disabled: !is_developer_mode },
 		{ text: "Give EXP#(to next level)", action: function() { debug_give_exp() }, disabled: !is_developer_mode },
 		{ text: "Give 1000 coins", action: function() { debug_give_coins(1000) }, disabled: !is_developer_mode },
+		{ text: "Give 5 stat points", action: function() { debug_give_stat_points(5) }, disabled: !is_developer_mode },
+		{ text: "Give every equip", action: function() { debug_give_all_equips() }, disabled: !is_developer_mode },
 		{ text: "Random inventory", action: function() { debug_random_inventory() }, disabled: !is_developer_mode },
-		{ text: "Slow-mo", action: function() { debug_toggle_slowmo() }, disabled: !is_developer_mode },
 		{ text: "CRASH GAME", action: function() { debug_crash_game() }, disabled: !is_developer_mode },
-		{ text: "Zoom +", action: function() { print("cam zoom ", camera_adjust_zoom(0.25)) } },
 	]
 
 	var column_gap = screen_w / 5
 	var start_y = 150
 	var y_gap = 64
-	var buttons_per_column = 7
+	var buttons_per_column = 8
 
 	for (var i = 0; i < array_length(debug_buttons); i++)
 	{
@@ -75,7 +75,8 @@ function create_mobile_debug_controls()
 
 		var button = instance_create_depth(column_gap * (column + 1), start_y + row * y_gap, 0, obj_button_mobile_debug)
 		button.text = details.text
-		button.action = details.action
+		// rebind to the button: a method only weakly holds its struct, and these structs die with this function
+		button.action = method(button, details.action)
 		if struct_exists(details, "disabled") { button.disabled = details.disabled }
 	}
 }
