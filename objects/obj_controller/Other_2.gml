@@ -1,12 +1,12 @@
 /// @description  game start
 
-initialise_particle_system()
-
 game_set_speed(60, gamespeed_fps)
 
 randomize() // randomize gamemakers seed
 
 initialise_globals() // includes initialise_store + load_game
+
+initialise_particle_system() // after the globals: the sprite fx sizes come from global.tuning
 
 game_crash_report_to_discord() // check for game crash file & post to discord
 
