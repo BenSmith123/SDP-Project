@@ -138,7 +138,15 @@ function load_game_tuning()
 			stun_steps: 20,             // AI off after a hit (mob.hit_stun_time wins when set - same number)
 			hit_stop_steps: 3,          // steps the mob + player freeze on a landed melee hit
 			hit_stop_kill_steps: 5,     // a killing blow holds longer
-			flash_steps: 6,             // white hit-flash on the mob
+			flash_hold_steps: 3,        // white hit-flash holds at full strength this long...
+			flash_steps: 6,             // ...then fades out over this many steps
+			squash_amount: 0.18,        // hit squash: the mob draws this much wider + shorter at the moment of impact
+			squash_steps: 8,            // ...easing back over this many steps (draw only, the mask is untouched)
+			// sprite hit fx (Deployables impact pack) - px on screen
+			crit_flare_px: 150,
+			crit_ring_px: 80,
+			crit_splat_px: 130,
+			slash_px: 110,
 			wall_bounce_loss: 0.4,      // knockback kept after bouncing off a solid wall = 1 - this
 			fall_death_margin: 200,     // px below the room bottom a mob dies (drops land at its last ground spot)
 			land_dust_min_vspeed: 6,    // landing faster than this puffs dust

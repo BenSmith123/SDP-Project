@@ -8,8 +8,10 @@ function fx_burst(px, py, part_type, count = 1)
 
 /// @desc impact fx for a hit on a mob: flash at the contact point + sparks thrown away from
 ///       the attacker. big = crit / kill / launch (more sparks and a ring)
+///       the attacker. big = crit / kill / launch (more sparks and a ring). A crit adds the
+///       sprite burst, a melee hit a slash across the contact point
 /// @param dir_x {Real} +1 the hit travels right, -1 left (sign(mob.x - attacker.x))
-function fx_hit(hx, hy, dir_x, big = false)
+function fx_hit(hx, hy, dir_x, big = false, is_critical = false, melee = false)
 {
 	var tune = global.tuning.combat
 	var spark = global.pfx.hit_spark
@@ -20,6 +22,20 @@ function fx_hit(hx, hy, dir_x, big = false)
 	fx_burst(hx, hy, global.pfx.hit_flash, 1)
 	fx_burst(hx, hy, spark, big ? tune.spark_count_big : tune.spark_count)
 	if (big) { fx_burst(hx, hy, global.pfx.hit_ring, 1) }
+
+	if (is_critical)
+	{
+		fx_burst(hx, hy, global.pfx.crit_flare, 1)
+		fx_burst(hx, hy, global.pfx.crit_ring, 1)
+		fx_burst(hx, hy, global.pfx.crit_splat, 1)
+	}
+	if (melee)
+	{
+		// the art runs top-left to bottom-right: as drawn for a swing to the right, turned 90 for one to the left
+		var angle = (dir_x < 0 ? 90 : 0) + random_range(-15, 15)
+		part_type_orientation(global.pfx.slash, angle, angle, 0, 0, false)
+		fx_burst(hx, hy, global.pfx.slash, 1)
+	}
 }
 
 /// @desc grey puff where a mob died (body centre - mob origins are at the feet)

@@ -1,5 +1,6 @@
 
 if (flash > 0) { flash -= 1 }
+if (hit_squash > 0) { hit_squash -= 1 }
 
 if (mob_hit_stop_tick()) { exit } // frozen on a landed hit - no gravity, no AI
 

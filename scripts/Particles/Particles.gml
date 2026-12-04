@@ -1,6 +1,6 @@
 // particle system + the shared particle types. global.fx is the SYSTEM (obj_coin / obj_vent
 // call part_particles_create(global.fx, ...) directly), global.pfx holds the types.
-// Shape-only types (no sprite dependency) so they cost nothing on the texture page.
+// Shape-only types, except the crit burst + melee slash (spr_pfx_* / spr_zbam_2, from Deployables).
 // Spawn helpers live in scripts/Effects (fx_hit, fx_death_poof, fx_land_dust, fx_burst)
 function initialise_particle_system()
 {
@@ -13,6 +13,10 @@ function initialise_particle_system()
 		hit_flash: part_type_create(),
 		hit_ring: part_type_create(),
 		death_poof: part_type_create(),
+		crit_flare: impact_part_type(spr_pfx_flare, global.tuning.combat.crit_flare_px, 10),
+		crit_ring: impact_part_type(spr_pfx_impact_circle, global.tuning.combat.crit_ring_px, 18),
+		crit_splat: impact_part_type(spr_zbam_2, global.tuning.combat.crit_splat_px, 6),
+		slash: impact_part_type(spr_pfx_slash, global.tuning.combat.slash_px, 12, false), // fx_hit aims it per burst
 		land_dust: part_type_create(),
 		coin_pickup: part_type_create(),
 		smoke: part_type_create(),
@@ -21,6 +25,11 @@ function initialise_particle_system()
 
 	var amber = $00AAFF  // (r 255, g 170, b 0) - the warm hit palette from Deployables
 	var orange = $006EFF // (r 255, g 110, b 0)
+
+	part_type_colour_mix(global.pfx.crit_flare, amber, orange)
+	part_type_colour_mix(global.pfx.crit_ring, amber, orange)
+	part_type_colour_mix(global.pfx.crit_splat, c_white, amber)
+	part_type_colour_mix(global.pfx.slash, c_white, orange)
 
 	// hot sparks thrown away from the attacker - fx_hit points them with part_type_direction per burst
 	var tmp = global.pfx.hit_spark
@@ -127,4 +136,20 @@ function initialise_particle_system()
 	part_type_blend(tmp, false)
 	part_type_life(tmp, 15, 28)
 
+}
+
+/// @desc additive sprite particle scaled to `px_size` on screen, playing the sprite's
+///       frames once over its life (Deployables impact pack helper)
+function impact_part_type(sprite, px_size, life_steps, spin = true)
+{
+	var tmp = part_type_create()
+	var scale = px_size / sprite_get_width(sprite)
+	part_type_sprite(tmp, sprite, true, true, false)
+	part_type_size(tmp, scale * 0.9, scale * 1.1, 0, 0)
+	part_type_orientation(tmp, 0, spin ? 359 : 0, 0, 0, false)
+	part_type_alpha3(tmp, 1, 1, 0)
+	part_type_blend(tmp, true)
+	part_type_life(tmp, life_steps, life_steps)
+	part_type_speed(tmp, 0, 0, 0, 0)
+	return tmp
 }

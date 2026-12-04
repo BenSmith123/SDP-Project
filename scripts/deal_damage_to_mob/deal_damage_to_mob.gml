@@ -60,10 +60,11 @@ function deal_damage_to_mob(mob, damage, hit = {})
 			stunned = true
 			alarm[7] = max(1, stun_steps)
 		}
-		flash = tune.flash_steps
+		flash = tune.flash_hold_steps + tune.flash_steps
+		hit_squash = tune.squash_steps
 	}
 
-	fx_hit(hit_x, hit_y, dir_x, is_critical || killed || launch)
+	fx_hit(hit_x, hit_y, dir_x, is_critical || killed || launch, is_critical, melee)
 	if (is_critical) { camera_add_shake(tune.shake_crit) }
 	else if (launch) { camera_add_shake(tune.shake_launch) }
 
