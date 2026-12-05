@@ -109,6 +109,23 @@ builds a comparison sheet next to the current sprites) and `_local/art_test/outl
   change in `ai_parent` Draw (not done).
 - 48 CU used today.
 
+## Round 5 plan (queued: the plan limit was hit at 48/50 CU on 2026-12-05)
+
+The goal is to find out whether the tool can make every asset. Animation is the deciding test.
+References: smooth blob `asset_qEkKFmy6aSVufhNsGaA1sF6W`, drone commander upscaled 4x
+`asset_Awi3oSCNTAKrDZRmVnxRrKz5`, round 3 player for design only `asset_Q4ut22KGASWpG3GtPZTYtU4n`.
+Model: GPT Image 2.5 Sunburst, medium quality (4 CU). Prompt pattern: number the references and label
+each STYLE or DESIGN. Say "no pixel grid, smooth anti-aliased curves, thin outline tinted to each
+colour (not black)".
+
+1. Player smooth redraw, 384x544, 4 CU. It was refused with `PlanLimitReachedError` (a 4 CU job
+   was refused at 48/50 CU).
+2. Player walk cycle, 6 frames, with the smooth player as the reference. Dry-run first: a
+   sprite-sheet image, or GPT Image 2.6 GIF mode. Pass = same face and clothes in every frame,
+   the feet line up, no flicker.
+3. Ground tiles, about 4 CU. Tile the result locally to check for seams.
+4. A batch of 3 swords, to check the style holds across a set.
+
 ## Next steps (after round 2)
 
 1. Player retry. Recraft has failed on the player, so try a model that takes a reference image:
