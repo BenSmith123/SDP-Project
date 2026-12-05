@@ -83,6 +83,17 @@ Scripts: `_local/art_test/compare.py` (strips the background rect, renders at ga
 builds a comparison sheet next to the current sprites) and `_local/art_test/outline.py`. Both need
 `resvg-py` and `pillow`, installed in a venv on the Mac.
 
+## Round 3 result (player retry, GPT Image 2.5 Sunburst + blob reference, 12 CU) - 2026-12-05
+
+- Asset `asset_Q4ut22KGASWpG3GtPZTYtU4n`, 384x544, transparent PNG. The only reference image was the
+  round 1 blob (`asset_3wMUbsv6AyBfbebV4ifn2FPz`). The prompt said to use it for style only.
+- **Verdict: good.** It matches the blob's style: chunky outline, cel shading, highlights. The face
+  reads at game size (37x67 after `blob_r1_sprite.py`, narrower than the current 47x67).
+- **Lesson:** use the reference-image model, with an approved piece as the reference. Recraft's flat
+  SVG output loses what makes this style work. The next pieces (sword, tiles, more mobs) use the same
+  recipe, with the blob and this player as references.
+- 44 CU used today, about 6 left.
+
 ## Next steps (after round 2)
 
 1. Player retry. Recraft has failed on the player, so try a model that takes a reference image:
