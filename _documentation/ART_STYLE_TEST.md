@@ -1,7 +1,7 @@
 # Art style test (Scenario) - status and next steps
 
-Written 2026-12-04. Style test only. Exception (2026-12-05): the round 1 blob is in game as `obj_mob_blob_teal`
-/ `spr_mob_blob_teal` (55x38, made by `_local/art_test/blob_r1_sprite.py`), two placed in `room_test_mobs`. Branch at the time: `rework`.
+Written 2026-12-04. Style test only. Exception (2026-12-05): the blob is in game as `obj_mob_blob_teal`
+/ `spr_mob_blob_teal` (round 4 smooth redraw, 55x37, made by `_local/art_test/blob_r1_sprite.py`), two placed in `room_test_mobs`. Branch at the time: `rework`.
 
 ## Where we are
 
@@ -93,6 +93,21 @@ builds a comparison sheet next to the current sprites) and `_local/art_test/outl
   SVG output loses what makes this style work. The next pieces (sword, tiles, more mobs) use the same
   recipe, with the blob and this player as references.
 - 44 CU used today, about 6 left.
+
+## Round 4 result (smooth blob redraw, GPT Image 2.5 Sunburst, medium quality, 4 CU) - 2026-12-05
+
+- Asset `asset_qEkKFmy6aSVufhNsGaA1sF6W`, 640x416. The round 1 blob was the reference. The prompt
+  kept the design and changed only the rendering: "no pixel grid", smooth anti-aliased curves, a thin
+  dark-teal outline (not black), soft cel shading.
+- **Verdict: good.** Same design, no pixel grid, closer to the MapleStory look. It is now the in-game
+  `spr_mob_blob_teal` (55x37).
+- **Medium quality costs 4 CU** at 640x416, against 12 CU for auto. That is enough for redraws that
+  have a reference.
+- **Why rounds 1 and 3 looked like pixel art:** round 1 was prompted as pixel art, and round 3 copied
+  its style. The reference image passes on its rendering unless the prompt overrides it.
+- The 2x render (110 px drawn at half scale) is visibly sharper than 55 px. That needs a draw-scale
+  change in `ai_parent` Draw (not done).
+- 48 CU used today.
 
 ## Next steps (after round 2)
 
