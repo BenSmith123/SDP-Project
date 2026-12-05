@@ -1,12 +1,13 @@
 # Art style test (Scenario) - status and next steps
 
-Written 2026-12-04. Style test only: **no generated art is in the project.** Branch at the time: `rework`.
+Written 2026-12-04. Style test only. Exception (2026-12-05): the round 1 blob is in game as `obj_mob_blob_teal`
+/ `spr_mob_blob_teal` (55x38, made by `_local/art_test/blob_r1_sprite.py`), two placed in `room_test_mobs`. Branch at the time: `rework`.
 
 ## Where we are
 
 - Scenario MCP is connected (free plan, "Default Project").
 - Round 1 (pixel-art look) is done: 4 of 5 pieces generated, 48 CU spent.
-- The free plan allows 50 CU. 2 CU are left, so everything below is waiting on credits.
+- The free plan allows 50 CU a day (reset 00:00 UTC). Round 2 (vector blob + player) is done, see below.
 - **Style decision:** the pixel-art look is the wrong direction. Next round is **flat vector style**
   (flat colour, 2-3 shade steps, bold dark outline, smooth edges, no pixel grid). SVG output is
   preferred because `_local/new_sprite_win.py` already builds sprites from SVG.
@@ -56,7 +57,42 @@ Findings:
   1 px outline, but inner detail is averaged and small faces go flat.
 - Semi-transparent highlights inside a body turn into holes unless the clean-up fills them.
 
-## Next steps once credits are back
+## Round 2 results (flat vector, Recraft V4.1 SVG, 16 CU each) - 2026-12-05
+
+Credits had reset: 0 CU used at 00:00 UTC on 2026-12-05, so the reset is daily. 32 CU spent.
+`consumption_limit_get` now reports `unlimited: true` with no cap, so the real remaining balance is
+unknown. Assume 18 CU left today.
+
+| Piece | Scenario asset | Paths / colours | Verdict |
+|---|---|---|---|
+| Blob | `asset_riQwffZdWE2MpfsRfYf8oEzo` | 19 paths, 5 colours | Good. Clean shapes, reads well at 78x50. |
+| Player | `asset_sst96TsRqmJEDcfqdG4TB8ap` | 46 paths, 13 colours | Fail. The face and skin are white, with no skin tone, no neck and a blank face. |
+
+Findings:
+
+- The SVG is clean: plain filled paths, no strokes, no gradients. The first path is a full-canvas
+  white background rect, which the script removes.
+- **The prompt's outline and shading words were ignored.** Each colour has one flat fill. The
+  outline is a hairline, or missing.
+- **A local outline pass fixes the outline** and keeps it the same weight on every sprite. The pass
+  renders at 4x, thresholds the alpha, dilates 8 px (2 px at 1x) in ink `#141828` and downsamples.
+  The blob with this outline is the best result so far.
+- Recraft has no reference-image input, so a character's design cannot be steered beyond the prompt.
+
+Scripts: `_local/art_test/compare.py` (strips the background rect, renders at game size and 2x/4x,
+builds a comparison sheet next to the current sprites) and `_local/art_test/outline.py`. Both need
+`resvg-py` and `pillow`, installed in a venv on the Mac.
+
+## Next steps (after round 2)
+
+1. Player retry. Recraft has failed on the player, so try a model that takes a reference image:
+   GPT Image 2.6 Flare, PNG in vector style at 4x, 11 CU. Pass the round 2 blob as the style
+   reference, then run the local outline pass.
+2. Parallax layer, as planned below (18 CU).
+3. Shading: none of the models gave 2-3 shade steps. Decide whether flat colour plus outline is
+   enough, or add one shadow tone by hand or locally.
+
+## Next steps once credits are back (written before round 2)
 
 Total needed: 50 CU (one full free allowance), or 32 CU for the vector test alone.
 
