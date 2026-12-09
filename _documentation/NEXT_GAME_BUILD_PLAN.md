@@ -178,6 +178,12 @@ in section 9.
   `w3a-hud-mock-A/B.png`, generator `w3a-mock.py`; layout table in the W3a
   report). `obj_player` keeps creating the HUD buttons; the stat-points pip
   is deferred; unspent points show on the stat screen.
+- 9 Dec 2026 - **Priority moves to the squad game** (SQUAD_GAME_DESIGN.md):
+  co-op party quests, roles, permadeath by default, host-based online over
+  Steam. Its section 12 lists the decisions above that it reverses (classes,
+  double jump, death, items, online). Phase 2 (section 3b) is on hold until
+  Ben says which items still apply. - Shorter scope, probably more fun,
+  better grant fit.
 
 
 ## 3. Work breakdown - phase 1 (the feel gate)

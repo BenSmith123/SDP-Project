@@ -3,6 +3,10 @@
 Working title: none yet. Status: direction accepted 2 Dec 2026, nothing built.
 Audience: Ben, and anyone who joins later.
 
+**9 Dec 2026: second in line.** The squad game (SQUAD_GAME_DESIGN.md) takes
+priority - smaller scope, better grant fit. This design is kept as written;
+the two share the SDP base, the combat feel and the art style.
+
 The short version: a side-scrolling physics grind game (kill mobs, level,
 drops, sell, upgrade, quests) where the hook is that every player's actions
 leak into everyone else's world, without a real-time server. Single-player

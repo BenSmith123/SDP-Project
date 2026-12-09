@@ -13,7 +13,11 @@ is where systems get ported from.
 
 - `_documentation/NEXT_GAME_BUILD_PLAN.md` - the binding decision log and wave-by-wave work
   breakdown (sections 2, 4, 6 bind every agent). Read it first.
-- `_documentation/NEXT_GAME_DESIGN.md` - the what and why.
+- `_documentation/NEXT_GAME_DESIGN.md` - the what and why of the shared-world game (second in
+  line since 9 Dec 2026).
+- `_documentation/SQUAD_GAME_DESIGN.md` - **the priority game since 9 Dec 2026**: co-op party
+  quests, roles, permadeath, host-based online. Design, timeline and grant fit. Not built yet; it
+  reverses some build-plan decisions (its section 12).
 - Branches: `main` is frozen (2026 IDE re-save), all work lands on `rework`. One branch per work
   item, merged into `rework` with `git merge --no-ff`. Git refuses `rework/<item>` while a `rework`
   branch exists, so item branches are `rework-<item>` (e.g. `rework-w2c-fonts-outline`).
